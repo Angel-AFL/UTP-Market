@@ -93,11 +93,380 @@ $iconLogout = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns
                     <!-- Empresas (el panel con id="v-pills-empresas" vive en empresas/index.php) -->
                     <?php require __DIR__ . '/empresas/index.php'; ?>
 
-                    <!-- Payment Method -->
+                    <!-- ===== PESTAÑA PAYMENT METHOD ===== -->
                     <div class="tab-pane fade" id="v-pills-payment" role="tabpanel"
                         aria-labelledby="v-pills-payment-tab" tabindex="0">
-                        <!-- TU CONTENIDO DE PAYMENT -->
+
+                        <style>
+                            #v-pills-payment .pay-scope { min-width: 0; color: #1f2937; }
+                            #v-pills-payment .pay-header {
+                                display: flex; justify-content: space-between; align-items: center;
+                                flex-wrap: wrap; gap: 14px; margin-bottom: 22px;
+                            }
+                            #v-pills-payment .pay-header p { margin: 4px 0 0; font-size: 14px; color: #64748b; }
+                            #v-pills-payment .pay-section-title {
+                                font-size: 13px; font-weight: 700; text-transform: uppercase;
+                                letter-spacing: .5px; color: #564d24; margin: 26px 0 14px;
+                            }
+
+                            /* Tarjetas y cuentas vinculadas */
+                            #v-pills-payment .pay-grid {
+                                display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+                            }
+                            #v-pills-payment .pay-card {
+                                background: #fff; border: 1px solid #e8ebf3; border-radius: 18px; padding: 20px;
+                                box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .04);
+                                display: flex; flex-direction: column; justify-content: space-between;
+                                transition: border-color .2s, transform .15s;
+                            }
+                            #v-pills-payment .pay-card:hover { border-color: #f1bb63; transform: translateY(-2px); }
+                            #v-pills-payment .pay-card.is-primary { border: 1.5px solid #f1bb63; background: #fffdf9; }
+
+                            #v-pills-payment .pay-card-top {
+                                display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px;
+                            }
+                            #v-pills-payment .pay-chip {
+                                display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+                                border-radius: 999px; background: #fdf6e7; color: #8a5d0c;
+                                font-size: 12px; font-weight: 700;
+                            }
+                            #v-pills-payment .pay-chip.neutral { background: #f1f5f9; color: #475569; }
+                            #v-pills-payment .pay-icon-box {
+                                width: 38px; height: 38px; border-radius: 12px; background: #f8f9ff;
+                                border: 1px solid #e5e9fb; display: inline-flex; align-items: center;
+                                justify-content: center; color: #8a5d0c;
+                            }
+                            #v-pills-payment .pay-card h6 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #1f2937; }
+                            #v-pills-payment .pay-digits {
+                                font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #0f172a; margin: 0 0 4px;
+                            }
+                            #v-pills-payment .pay-meta { margin: 0 0 16px; font-size: 13px; color: #64748b; line-height: 1.45; }
+                            #v-pills-payment .pay-card-foot {
+                                display: flex; justify-content: space-between; align-items: center;
+                                padding-top: 12px; border-top: 1px solid #eef0f6; font-size: 13px;
+                            }
+                            #v-pills-payment .pay-status { color: #059669; font-weight: 600; }
+                            #v-pills-payment .pay-tag-text { color: #b67f1a; font-weight: 600; }
+
+                            /* Terminal de Pago (TPV) */
+                            #v-pills-payment .pay-tpv-card {
+                                background: #fff; border: 1px solid #e8ebf3; border-radius: 18px; padding: 24px;
+                                box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 10px 28px rgba(16, 24, 40, .05);
+                                display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr); gap: 22px;
+                                align-items: center;
+                            }
+                            #v-pills-payment .pay-tpv-info h6 { margin: 8px 0 8px; font-size: 18px; font-weight: 700; color: #1f2937; }
+                            #v-pills-payment .pay-tpv-info p { margin: 0 0 16px; font-size: 14px; color: #64748b; line-height: 1.55; }
+                            #v-pills-payment .pay-methods-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+                            #v-pills-payment .pay-mini-badge {
+                                padding: 6px 12px; border-radius: 10px; background: #f8f9ff;
+                                border: 1px solid #e5e9fb; font-size: 12px; font-weight: 600; color: #475569;
+                            }
+
+                            /* Mockup visual de pantalla TPV */
+                            #v-pills-payment .pay-tpv-screen {
+                                background: #f8f9ff; border: 1px solid #dce2f2; border-radius: 16px;
+                                padding: 20px; text-align: center;
+                            }
+                            #v-pills-payment .pay-tpv-status {
+                                display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
+                                border-radius: 999px; background: #ecfdf5; color: #059669;
+                                font-size: 12px; font-weight: 700; margin-bottom: 10px;
+                            }
+                            #v-pills-payment .pay-tpv-amount {
+                                font-size: 26px; font-weight: 800; color: #1f2937; margin: 4px 0;
+                            }
+                            #v-pills-payment .pay-tpv-hint {
+                                font-size: 12px; color: #64748b; margin: 0 0 16px;
+                            }
+
+                            /* Modales visuales de Métodos de Pago y Terminal */
+                            #v-pills-payment .pay-modal-backdrop {
+                                position: fixed; inset: 0; z-index: 9999;
+                                background: rgba(15, 23, 42, .55); backdrop-filter: blur(2px);
+                                display: none; align-items: center; justify-content: center; padding: 16px;
+                            }
+                            #v-pills-payment .pay-modal-backdrop.is-open { display: flex; }
+                            #v-pills-payment .pay-modal-box {
+                                width: 100%; max-width: 500px; background: #fff; border-radius: 22px;
+                                padding: 28px; border: 1px solid #e8ebf3;
+                                box-shadow: 0 24px 48px rgba(15, 23, 42, .2);
+                                animation: payModalIn .18s ease-out;
+                            }
+                            @keyframes payModalIn {
+                                from { opacity: 0; transform: translateY(8px) scale(.98); }
+                                to { opacity: 1; transform: none; }
+                            }
+                            #v-pills-payment .pay-modal-head {
+                                display: flex; justify-content: space-between; align-items: center;
+                                padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid #eef0f6;
+                            }
+                            #v-pills-payment .pay-modal-head h5 {
+                                margin: 0; font-size: 18px; font-weight: 700; color: #1f2937;
+                            }
+                            #v-pills-payment .pay-modal-close {
+                                width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e5e7eb;
+                                background: #f8fafc; color: #475569; font-size: 18px; line-height: 1;
+                                cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+                            }
+                            #v-pills-payment .pay-modal-close:hover { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+                            #v-pills-payment .pay-field { margin-bottom: 15px; }
+                            #v-pills-payment .pay-field label {
+                                display: block; font-size: 13px; font-weight: 700; color: #564d24; margin-bottom: 6px;
+                            }
+                            #v-pills-payment .pay-input {
+                                width: 100%; min-height: 46px; padding: 10px 14px; background: #fff;
+                                border: 1px solid #dce2f2; border-radius: 12px; font-size: 14px; color: #1f2937;
+                                outline: none; box-sizing: border-box;
+                            }
+                            #v-pills-payment .pay-input:focus {
+                                border-color: #f1bb63; box-shadow: 0 0 0 4px rgba(154, 112, 45, 0.12);
+                            }
+                            #v-pills-payment .pay-row-2 {
+                                display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+                            }
+                            #v-pills-payment .pay-modal-actions {
+                                display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px;
+                                padding-top: 16px; border-top: 1px solid #eef0f6;
+                            }
+                            #v-pills-payment .pay-btn-cancel {
+                                padding: 10px 18px; border-radius: 10px; border: 1px solid #dce2f2;
+                                background: #f8fafc; color: #475569; font-size: 14px; font-weight: 600; cursor: pointer;
+                            }
+                            #v-pills-payment .pay-tpv-display {
+                                background: #f8f9ff; border: 1px solid #dce2f2; border-radius: 14px;
+                                padding: 16px; margin-bottom: 16px; text-align: center;
+                            }
+                            #v-pills-payment .pay-tpv-display input {
+                                width: 100%; border: 0; background: transparent; text-align: center;
+                                font-size: 28px; font-weight: 800; color: #0f172a; outline: none;
+                            }
+                            #v-pills-payment .pay-tpv-options {
+                                display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;
+                            }
+                            #v-pills-payment .pay-tpv-opt {
+                                border: 1px solid #dce2f2; background: #fff; border-radius: 12px;
+                                padding: 10px 8px; text-align: center; font-size: 12px; font-weight: 700;
+                                color: #475569; cursor: pointer;
+                            }
+                            #v-pills-payment .pay-tpv-opt.active,
+                            #v-pills-payment .pay-tpv-opt:hover {
+                                border-color: #f1bb63; background: #fdf6e7; color: #8a5d0c;
+                            }
+
+                            @media (max-width: 768px) {
+                                #v-pills-payment .pay-tpv-card { grid-template-columns: 1fr; }
+                                #v-pills-payment .pay-row-2 { grid-template-columns: 1fr; }
+                            }
+                        </style>
+
+                        <div class="cart-section pay-scope">
+                            <div class="pay-header">
+                                <div>
+                                    <h5 class="heading" style="margin:0;">Métodos de Pago</h5>
+                                    <p>Administra tus tarjetas, cuentas de cobro y terminal punto de venta en UTP-Market.</p>
+                                </div>
+                                <button type="button" class="shop-btn" onclick="abrirModalPago('modal-agregar-pago')">+ Agregar método</button>
+                            </div>
+
+                            <div class="pay-section-title">Tarjetas y Cuentas Vinculadas</div>
+                            <div class="pay-grid">
+                                <!-- Tarjeta Principal -->
+                                <div class="pay-card is-primary">
+                                    <div>
+                                        <div class="pay-card-top">
+                                            <span class="pay-chip">Principal</span>
+                                            <span class="pay-icon-box" aria-hidden="true">
+                                                <svg width="18" height="14" viewBox="0 0 17 12" fill="currentColor"><path d="M12.7405 0.0107422H3.61054C1.81171 0.0136959 0.352563 1.46989 0.349609 3.27167H15.9985C15.9985 1.47284 14.5394 0.0136959 12.7405 0.0107422Z"/><path d="M0.349609 8.48814C0.352563 10.287 1.80876 11.7461 3.61054 11.7491H12.7405C14.5394 11.7461 15.9985 10.2899 16.0015 8.48814V4.57739H0.349609V8.48814Z"/></svg>
+                                            </span>
+                                        </div>
+                                        <h6>Tarjeta Débito / Crédito</h6>
+                                        <p class="pay-digits">•••• •••• •••• 4589</p>
+                                        <p class="pay-meta">Expira 08/28 · Visa / Mastercard</p>
+                                    </div>
+                                    <div class="pay-card-foot">
+                                        <span class="pay-status">● Activa</span>
+                                        <span class="pay-tag-text">Predeterminada</span>
+                                    </div>
+                                </div>
+
+                                <!-- Cuenta SPEI -->
+                                <div class="pay-card">
+                                    <div>
+                                        <div class="pay-card-top">
+                                            <span class="pay-chip neutral">Transferencia SPEI</span>
+                                            <span class="pay-icon-box" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                                            </span>
+                                        </div>
+                                        <h6>Cuenta Bancaria Empresa</h6>
+                                        <p class="pay-digits">CLABE •••• 9012</p>
+                                        <p class="pay-meta">Recepción directa de pagos por ventas</p>
+                                    </div>
+                                    <div class="pay-card-foot">
+                                        <span class="pay-status">● Verificada</span>
+                                        <span class="pay-tag-text">Editar</span>
+                                    </div>
+                                </div>
+
+                                <!-- Billetera Digital -->
+                                <div class="pay-card">
+                                    <div>
+                                        <div class="pay-card-top">
+                                            <span class="pay-chip neutral">Billetera Digital</span>
+                                            <span class="pay-icon-box" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                            </span>
+                                        </div>
+                                        <h6>Mercado Pago / PayPal</h6>
+                                        <p class="pay-digits">pagos@utpmarket.mx</p>
+                                        <p class="pay-meta">Cobros rápidos en línea y checkout</p>
+                                    </div>
+                                    <div class="pay-card-foot">
+                                        <span class="pay-status">● Vinculada</span>
+                                        <span class="pay-tag-text">Configurar</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pay-section-title">Terminal de Pago (TPV)</div>
+                            <div class="pay-tpv-card">
+                                <div class="pay-tpv-info">
+                                    <span class="pay-chip">Punto de Venta</span>
+                                    <h6>Terminal de Cobro Presencial y Digital</h6>
+                                    <p>
+                                        Acepta cobros con tarjeta física, pago sin contacto (NFC), código QR o enlace directo
+                                        para tus productos y pedidos dentro de la plataforma.
+                                    </p>
+                                    <div class="pay-methods-badges">
+                                        <span class="pay-mini-badge">Visa / Mastercard</span>
+                                        <span class="pay-mini-badge">Contactless NFC</span>
+                                        <span class="pay-mini-badge">Código QR / CoDi</span>
+                                        <span class="pay-mini-badge">Link de Pago</span>
+                                    </div>
+                                </div>
+
+                                <div class="pay-tpv-screen">
+                                    <span class="pay-tpv-status">● Terminal Lista</span>
+                                    <div class="pay-tpv-amount">$0.00 MXN</div>
+                                    <p class="pay-tpv-hint">Esperando monto para iniciar cobro</p>
+                                    <button type="button" class="shop-btn" style="width:100%;" onclick="abrirModalPago('modal-terminal-pago')">Abrir Terminal de Pago</button>
+                                </div>
+                            </div>
+
+                            <!-- ============== MODAL: AGREGAR MÉTODO DE PAGO ============== -->
+                            <div class="pay-modal-backdrop" id="modal-agregar-pago" onclick="if(event.target===this) cerrarModalPago('modal-agregar-pago')">
+                                <div class="pay-modal-box">
+                                    <div class="pay-modal-head">
+                                        <h5>Agregar Nuevo Método de Pago</h5>
+                                        <button type="button" class="pay-modal-close" onclick="cerrarModalPago('modal-agregar-pago')" aria-label="Cerrar">&times;</button>
+                                    </div>
+
+                                    <div class="pay-field">
+                                        <label for="pay-form-tipo">Tipo de método</label>
+                                        <select id="pay-form-tipo" class="pay-input">
+                                            <option>Tarjeta de Crédito / Débito</option>
+                                            <option>Cuenta Bancaria (Transferencia SPEI)</option>
+                                            <option>Mercado Pago / PayPal</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="pay-field">
+                                        <label for="pay-form-titular">Nombre del titular o empresa</label>
+                                        <input type="text" id="pay-form-titular" class="pay-input" placeholder="Ej. Dope Prints S.A. de C.V.">
+                                    </div>
+
+                                    <div class="pay-field">
+                                        <label for="pay-form-numero">Número de tarjeta o CLABE interbancaria</label>
+                                        <input type="text" id="pay-form-numero" class="pay-input" placeholder="0000 0000 0000 0000">
+                                    </div>
+
+                                    <div class="pay-row-2">
+                                        <div class="pay-field">
+                                            <label for="pay-form-exp">Fecha de expiración</label>
+                                            <input type="text" id="pay-form-exp" class="pay-input" placeholder="MM/AA">
+                                        </div>
+                                        <div class="pay-field">
+                                            <label for="pay-form-cvv">Código de seguridad (CVV)</label>
+                                            <input type="password" id="pay-form-cvv" class="pay-input" placeholder="•••">
+                                        </div>
+                                    </div>
+
+                                    <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#475569; cursor:pointer;">
+                                        <input type="checkbox" checked> Establecer como método de pago principal
+                                    </label>
+
+                                    <div class="pay-modal-actions">
+                                        <button type="button" class="pay-btn-cancel" onclick="cerrarModalPago('modal-agregar-pago')">Cancelar</button>
+                                        <button type="button" class="shop-btn" onclick="cerrarModalPago('modal-agregar-pago')">Guardar método</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ============== MODAL: TERMINAL DE PAGO (TPV) ============== -->
+                            <div class="pay-modal-backdrop" id="modal-terminal-pago" onclick="if(event.target===this) cerrarModalPago('modal-terminal-pago')">
+                                <div class="pay-modal-box">
+                                    <div class="pay-modal-head">
+                                        <h5>Terminal Punto de Venta (TPV)</h5>
+                                        <button type="button" class="pay-modal-close" onclick="cerrarModalPago('modal-terminal-pago')" aria-label="Cerrar">&times;</button>
+                                    </div>
+
+                                    <div class="pay-tpv-display">
+                                        <span class="pay-tpv-status">● Lector Conectado</span>
+                                        <input type="text" value="$0.00 MXN" aria-label="Monto a cobrar">
+                                        <span style="font-size:12px; color:#64748b;">Ingresa el importe total de la venta</span>
+                                    </div>
+
+                                    <div class="pay-field">
+                                        <label>Modalidad de cobro</label>
+                                        <div class="pay-tpv-options">
+                                            <button type="button" class="pay-tpv-opt active" onclick="seleccionarModoTPV(this)">Tarjeta / NFC</button>
+                                            <button type="button" class="pay-tpv-opt" onclick="seleccionarModoTPV(this)">Código QR</button>
+                                            <button type="button" class="pay-tpv-opt" onclick="seleccionarModoTPV(this)">Link de Pago</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="pay-field">
+                                        <label for="tpv-form-concepto">Concepto o referencia</label>
+                                        <input type="text" id="tpv-form-concepto" class="pay-input" placeholder="Ej. Venta mostrador / Pedido #105">
+                                    </div>
+
+                                    <div class="pay-field">
+                                        <label for="tpv-form-empresa">Empresa receptora</label>
+                                        <select id="tpv-form-empresa" class="pay-input">
+                                            <option>Dope Prints</option>
+                                            <option>NOVACUT</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="pay-modal-actions">
+                                        <button type="button" class="pay-btn-cancel" onclick="cerrarModalPago('modal-terminal-pago')">Cerrar</button>
+                                        <button type="button" class="shop-btn" onclick="cerrarModalPago('modal-terminal-pago')">Iniciar Cobro</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <script>
+                            function abrirModalPago(id) {
+                                var modal = document.getElementById(id);
+                                if (modal) modal.classList.add('is-open');
+                            }
+                            function cerrarModalPago(id) {
+                                var modal = document.getElementById(id);
+                                if (modal) modal.classList.remove('is-open');
+                            }
+                            function seleccionarModoTPV(btn) {
+                                btn.parentElement.querySelectorAll('.pay-tpv-opt').forEach(function (el) {
+                                    el.classList.remove('active');
+                                });
+                                btn.classList.add('active');
+                            }
+                        </script>
+
                     </div>
+                    <!-- ===== FIN PESTAÑA PAYMENT METHOD ===== -->
 
 <!-- ===== PESTAÑA MANAGE PRODUCTS ===== -->
 <div class="tab-pane fade" id="v-pills-products" role="tabpanel"
