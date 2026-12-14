@@ -1285,7 +1285,7 @@
                                 <div class="st-card">
                                     <div class="st-card-head">
                                         <span class="st-card-title">Ticket History</span>
-                                        <span class="st-count" id="st-count">0 tickets</span>
+                                        <span class="st-count" id="st-count">0 Tickets</span>
                                     </div>
                                     <table class="st-table">
                                         <tbody id="tickets-table-body">
