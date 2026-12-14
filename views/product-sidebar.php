@@ -34,7 +34,7 @@
                                 </div>
                             <hr>
                             <div class="sidebar-wrapper sidebar-range">
-                                <h5 class="wrapper-heading">Price Range</h5>
+                                <h5 class="wrapper-heading">Rango de precio</h5>
                                 <div class="price-slide range-slider">
                                     <div class="price">
                                         <div class="range-slider style-1">
@@ -48,13 +48,12 @@
                             </div>
                             <hr>
                             <div class="sidebar-wrapper">
-                                <h5 class="wrapper-heading">Brands</h5>
+                                <h5 class="wrapper-heading">Marcas</h5>
                                 <div class="sidebar-item">
                                     <ul class="sidebar-list">
                                         <li>
                                             <input type="checkbox" id="thread" name="thread">
-                                            <label for="thread">UTP-Market
-                                            </label>
+                                            <label for="thread">UTP-Market</label>
                                         </li>
                                         <li>
                                             <input type="checkbox" id="ethereal" name="ethereal">
@@ -62,17 +61,16 @@
                                         </li>
                                         <li>
                                             <input type="checkbox" id="yellow" name="yellow">
-                                            <label for="yellow">Lecho a mano</label>
+                                            <label for="yellow">Hecho a mano</label>
                                         </li>
                                         <li>
                                             <input type="checkbox" id="esctasy" name="esctasy">
-                                            <label for="esctasy">Edieción especial</label>
+                                            <label for="esctasy">Edición especial</label>
                                         </li>
                                         <li>
                                             <input type="checkbox" id="urban" name="urban">
-                                            <label for="urban">Coleccion UtP</label>
+                                            <label for="urban">Colección UTP</label>
                                         </li>
-                                        
                                     </ul>
                                 </div>
                             </div>
@@ -83,36 +81,35 @@
                                     <ul class="sidebar-list">
                                         <li>
                                             <input type="checkbox" id="red" name="red">
-                                            <label for="red">Red</label>
+                                            <label for="red">Rojo</label>
                                         </li>
                                         <li>
                                             <input type="checkbox" id="blue" name="blue">
-                                            <label for="blue">blue</label>
+                                            <label for="blue">Azul</label>
                                         </li>
                                         <li>
                                             <input type="checkbox" id="navy" name="navy">
-                                            <label for="navy">Navy</label>
+                                            <label for="navy">Azul marino</label>
                                         </li>
-
                                     </ul>
                                 </div>
                             </div>
                             <hr>
                             <div class="sidebar-wrapper">
-                                <h5 class="wrapper-heading">Size</h5>
+                                <h5 class="wrapper-heading">Talla</h5>
                                 <div class="sidebar-item">
                                     <ul class="sidebar-list">
                                         <li>
                                             <input type="checkbox" id="small" name="small">
-                                            <label for="small">Small</label>
+                                            <label for="small">Pequeña</label>
                                         </li>
                                         <li>
                                             <input type="checkbox" id="medium" name="medium">
-                                            <label for="medium">Medium</label>
+                                            <label for="medium">Mediana</label>
                                         </li>
                                         <li>
                                             <input type="checkbox" id="large" name="large">
-                                            <label for="large">Large</label>
+                                            <label for="large">Grande</label>
                                         </li>
                                         <li>
                                             <input type="checkbox" id="xl" name="xl">
@@ -127,9 +124,9 @@
                             </div>
                         </div>
                         <div class="sidebar-shop-section">
-                            <span class="wrapper-subtitle">TRENDY</span>
-                            <h5 class="wrapper-heading">Los mejores productos los encuentras aquí</h5>
-                            <a href="/seller-sidebar" class="shop-btn deal-btn">Shop Now </a>
+                            <span class="wrapper-subtitle">DESTACADOS</span>
+                            <h5 class="wrapper-heading">Aquí encontrarás los mejores productos</h5>
+                            <a href="/seller-sidebar" class="shop-btn deal-btn">Ver más</a>
                         </div>
                     </div>
                 </div>
@@ -139,11 +136,20 @@
                             <div class="col-lg-12">
                                 <div class="product-sorting-section">
                                     <div class="result">
-                                        <p>Mostrando <span>1–16 de 66 resultados</span></p>
+                                        <p>Mostrando <span id="results-count">1–20 de 20 resultados</span></p>
+                                        <button type="button" id="clear-filters" class="clear-filters">Limpiar filtros</button>
                                     </div>
                                     <div class="product-sorting">
                                         <span class="product-sort">Ordenar por:</span>
                                         <div class="product-list">
+                                            <select id="sort-products" class="product-sort-select" aria-label="Ordenar productos">
+                                                <option value="default" selected>Predeterminado</option>
+                                                <option value="price-asc">Precio: menor a mayor</option>
+                                                <option value="price-desc">Precio: mayor a menor</option>
+                                                <option value="name-asc">Nombre: A-Z</option>
+                                                <option value="name-desc">Nombre: Z-A</option>
+                                                <option value="rating-desc">Mejor calificados</option>
+                                            </select>
                                             <span class="default">Predeterminado</span>
                                             <span>
                                                 <svg width="10" height="6" viewBox="0 0 10 6" fill="none"
@@ -263,7 +269,7 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
@@ -374,7 +380,7 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
@@ -485,12 +491,12 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-6">
-                                <div class="product-wrapper" data-aos="fade-up">
+                                <div class="product-wrapper" data-aos="fade-up" data-colores="red">
                                     <div class="product-img">
                                         <img src="assets/images/homepage-one/product-img/product-img-4.webp"
                                             alt="product-img">
@@ -594,7 +600,7 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
@@ -703,7 +709,7 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
@@ -812,7 +818,7 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
@@ -823,7 +829,9 @@
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-6">
-                                <div class="product-wrapper" data-aos="fade-up">
+                                <div class="product-wrapper" data-aos="fade-up"
+                                    data-marcas="urban"
+                                    data-keywords="cuaderno aniversario utp recuerdo personalizado">
                                     <div class="product-img">
                                         <img src="assets/img/products/cuaderno.jpeg"
                                             alt="product-img">
@@ -926,12 +934,14 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-6">
-                                <div class="product-wrapper" data-aos="fade-up">
+                                <div class="product-wrapper" data-aos="fade-up"
+                                    data-marcas="ethereal"
+                                    data-keywords="portacelulares accesorio personalizado">
                                     <div class="product-img">
                                         <img src="/assets/img/products/WhatsApp Image 2026-09-23 at 9.44.31 AM.jpeg"
                                             alt="product-img">
@@ -1035,12 +1045,16 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-6">
-    <div class="product-wrapper" data-aos="fade-up">
+    <div class="product-wrapper" data-aos="fade-up"
+        data-marcas="thread"
+        data-servicio="cortadora-laser"
+        data-categorias="cortadora-laser reconocimientos-y-trofeos"
+        data-keywords="medallas premiacion reconocimientos trofeos grabado laser">
         <div class="product-img">
             <img src="/assets/img/products/medallas.png"
                 alt="product-img">
@@ -1143,12 +1157,16 @@
             </div>
         </div>
         <div class="product-cart-btn">
-            <a href="/cart" class="product-btn">Add To Cart</a>
+            <a href="/cart" class="product-btn">Agregar al carrito</a>
         </div>
     </div>
 </div>
 <div class="col-lg-4 col-sm-6">
-    <div class="product-wrapper" data-aos="fade-up">
+    <div class="product-wrapper" data-aos="fade-up"
+        data-marcas="thread"
+        data-servicio="cortadora-laser"
+        data-categorias="cortadora-laser reconocimientos-y-trofeos"
+        data-keywords="trofeos personalizados premiacion reconocimientos grabado laser">
         <div class="product-img">
             <img src="/assets/img/products/trofeo.png"
                 alt="product-img">
@@ -1251,13 +1269,17 @@
             </div>
         </div>
         <div class="product-cart-btn">
-            <a href="/cart" class="product-btn">Add To Cart</a>
+            <a href="/cart" class="product-btn">Agregar al carrito</a>
         </div>
     </div>
 </div>
 
                             <div class="col-lg-4 col-sm-6">
-                                <div class="product-wrapper" data-aos="fade-up">
+                                <div class="product-wrapper" data-aos="fade-up"
+                                    data-marcas="ethereal"
+                                    data-servicio="cortadora-laser"
+                                    data-categorias="cortadora-laser letreros-y-senaletica"
+                                    data-keywords="carteles personalizados letreros senaletica laser">
                                     <div class="product-img">
                                         <img src="assets/img/products/libreta.jpeg"
                                             alt="product-img">
@@ -1360,12 +1382,18 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-6">
-                                <div class="product-wrapper" data-aos="fade-up">
+                                <div class="product-wrapper" data-aos="fade-up"
+                                    data-marcas="ethereal"
+                                    data-colores="red blue navy"
+                                    data-tallas="small medium large xl 2xl"
+                                    data-servicio="playeras-personalizadas"
+                                    data-categorias="playeras-personalizadas estampado-dtf sublimacion vinil-textil"
+                                    data-keywords="playeras personalizadas estampado dtf sublimacion vinil textil eventos">
                                     <div class="product-img">
                                         <img src="assets/images/homepage-one/product-img/playeras.jpg"
                                             alt="product-img">
@@ -1469,12 +1497,16 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-6">
-                                <div class="product-wrapper" data-aos="fade-up">
+                                <div class="product-wrapper" data-aos="fade-up"
+                                    data-marcas="ethereal"
+                                    data-servicio="sublimacion"
+                                    data-categorias="playeras-personalizadas sublimacion"
+                                    data-keywords="tazas personalizadas sublimacion">
                                     <div class="product-img">
                                         <img src="assets/images/homepage-one/product-img/tazas.jpg"
                                             alt="product-img">
@@ -1578,12 +1610,16 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-6">
-                                <div class="product-wrapper" data-aos="fade-up">
+                                <div class="product-wrapper" data-aos="fade-up"
+                                    data-marcas="ethereal"
+                                    data-servicio="vinil-textil"
+                                    data-categorias="playeras-personalizadas vinil-textil"
+                                    data-keywords="stickers personalizados vinil textil">
                                     <div class="product-img">
                                         <img src="assets/images/homepage-one/product-img/stikers.jpg"
                                             alt="product-img">
@@ -1687,12 +1723,16 @@
                                         </div>
                                     </div>
                                     <div class="product-cart-btn">
-                                        <a href="/cart" class="product-btn">Add To Cart</a>
+                                        <a href="/cart" class="product-btn">Agregar al carrito</a>
                                     </div>
                                 </div>
                             </div>
 <div class="col-lg-4 col-sm-6">
-    <div class="product-wrapper" data-aos="fade-up" data-servicio="curso-desarrollo" data-keywords="curso programacion inteligencia artificial ia">
+    <div class="product-wrapper" data-aos="fade-up"
+        data-marcas="thread"
+        data-servicio="cursos-y-talleres"
+        data-categorias="cursos-y-talleres"
+        data-keywords="curso programacion inteligencia artificial ia">
         <div class="product-img">
             <img src="assets/img/cursos/Curso IA.jpeg" alt="Curso de la IA">
             <div class="product-cart-items">
@@ -1734,7 +1774,11 @@
 </div>
 
 <div class="col-lg-4 col-sm-6">
-    <div class="product-wrapper" data-aos="fade-up" data-servicio="curso-movil" data-keywords="curso introduccion robotica">
+    <div class="product-wrapper" data-aos="fade-up"
+        data-marcas="thread"
+        data-servicio="cursos-y-talleres"
+        data-categorias="cursos-y-talleres"
+        data-keywords="curso introduccion robotica">
         <div class="product-img">
             <img src="assets/img/cursos/Robotica.jpeg" alt="Curso de Introducción a la Robótica">
         </div>
@@ -1765,7 +1809,11 @@
 </div>
 
 <div class="col-lg-4 col-sm-6">
-    <div class="product-wrapper" data-aos="fade-up" data-servicio="curso-videojuegos" data-keywords="curso introduccion iot">
+    <div class="product-wrapper" data-aos="fade-up"
+        data-marcas="thread"
+        data-servicio="cursos-y-talleres"
+        data-categorias="cursos-y-talleres"
+        data-keywords="curso introduccion iot">
         <div class="product-img">
             <img src="assets/img/cursos/IoT.jpeg" alt="Curso de Introducción de IoT">
         </div>
@@ -1799,7 +1847,9 @@
 <!-- Card 1: Catálogo -->
 <div class="col-lg-4 col-sm-6">
     <div class="product-wrapper" data-aos="fade-up"
-        data-servicio="fotografia-producto"
+        data-marcas="thread"
+        data-servicio="fotografias"
+        data-categorias="fotografias fotografia-de-producto"
         data-keywords="fotografia producto fotos catalogo tienda negocio emprendedor redes sociales">
         <div class="product-img">
             <img src="assets/img/products/Gemini_Generated_Image_uvf6t1uvf6t1uvf6[1] (1).png" alt="Fotografía de producto catálogo">
@@ -1827,14 +1877,16 @@
                 <div class="price"><span class="new-price">$50</span></div>
             </div>
         </div>
-        <div class="product-cart-btn"><a href="/cart" class="product-btn">Add To Cart</a></div>
+        <div class="product-cart-btn"><a href="/cart" class="product-btn">Agregar al carrito</a></div>
     </div>
 </div>
 
 <!-- Card 2: Fondo blanco -->
 <div class="col-lg-4 col-sm-6">
     <div class="product-wrapper" data-aos="fade-up"
-        data-servicio="fotografia-producto"
+        data-marcas="thread"
+        data-servicio="fotografias"
+        data-categorias="fotografias fotografia-de-producto"
         data-keywords="fotografia producto fotos fondo blanco ecommerce amazon mercado libre tienda en linea">
         <div class="product-img">
             <img src="assets/img/products/DSC_0095.JPG" alt="Fotografía de producto fondo blanco">
@@ -1862,14 +1914,16 @@
                 <div class="price"><span class="new-price">$35</span></div>
             </div>
         </div>
-        <div class="product-cart-btn"><a href="/cart" class="product-btn">Add To Cart</a></div>
+        <div class="product-cart-btn"><a href="/cart" class="product-btn">Agregar al carrito</a></div>
     </div>
 </div>
 
 <!-- Card 3: Lifestyle -->
 <div class="col-lg-4 col-sm-6">
     <div class="product-wrapper" data-aos="fade-up"
-        data-servicio="fotografia-producto"
+        data-marcas="thread"
+        data-servicio="fotografias"
+        data-categorias="fotografias fotografia-de-producto"
         data-keywords="fotografia producto fotos lifestyle creativa publicidad campana marca redes sociales instagram">
         <div class="product-img">
             <img src="assets/img/products/Gemini_Generated_Image_ba5xfnba5xfnba5x[1].png" alt="Fotografía de producto lifestyle">
@@ -1897,7 +1951,7 @@
                 <div class="price"><span class="new-price">$80</span></div>
             </div>
         </div>
-        <div class="product-cart-btn"><a href="/cart" class="product-btn">Add To Cart</a></div>
+        <div class="product-cart-btn"><a href="/cart" class="product-btn">Agregar al carrito</a></div>
     </div>
 </div>
 <!-- ================= FIN FOTOGRAFÍA DE PRODUCTO ================= -->
@@ -1910,99 +1964,215 @@
         </div>
     </section>
 
+    <style>
+.product-sidebar-section .product-sorting-section .result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+.product-sidebar-section .product-sorting-section .clear-filters {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.3rem;
+    padding: 0;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.product-sidebar-section .product-sorting-section .product-list {
+    position: relative;
+}
+.product-sidebar-section .product-sorting-section .product-sort-select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+</style>
     <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // Quita acentos y mayúsculas para comparar
-    const norm = s => (s || '').toString().toLowerCase()
+    const norm = value => (value || '').toString().toLowerCase()
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const money = value => '$' + Number(value || 0).toFixed(2);
+    const parsePrice = value => Number((value || '').replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
 
-    const section   = document.querySelector('.product-sidebar-section');
-    const resultTxt = document.querySelector('.product-sorting-section .result p span');
-    const dealBox   = document.querySelector('.product-deal-section')?.closest('[class*="col-"]');
+    const section = document.querySelector('.product-sidebar-section');
+    const grid = section.querySelector('.row.g-5');
+    const resultText = document.getElementById('results-count');
+    const sortSelect = document.getElementById('sort-products');
+    const sortLabel = document.querySelector('.product-list .default');
+    const clearButton = document.getElementById('clear-filters');
+    const searchInput = document.getElementById('search-input');
+    const sliderElement = document.getElementById('slider-tooltips');
+    const minLabel = document.getElementById('slider-margin-value-min');
+    const maxLabel = document.getElementById('slider-margin-value-max');
 
-    // Cada producto: su columna, nombre, categorías y palabras clave opcionales.
-    const items = [...section.querySelectorAll('.product-wrapper')].map(w => ({
-        col: w.closest('[class*="col-"]'),
-        text: norm(w.querySelector('.product-details')?.textContent) + ' ' + norm(w.dataset.keywords),
-        categories: new Set([
-            ...(w.dataset.categorias || '').split(/\s+/),
-            w.dataset.servicio || ''
-        ].filter(Boolean))
-    }));
-    const categoryInputs = [...document.querySelectorAll('.sidebar .sidebar-list input[type="checkbox"]')]
-        .filter(input => input.closest('.sidebar-wrapper')?.querySelector('.wrapper-heading')?.textContent.trim() === 'Categorías');
+    const catLabels = <?php
+        $labels = categorias();
+        foreach (servicios() as $service) {
+            $labels[$service['slug']] = $service['nombre'];
+            foreach ($service['subservicios'] as $subservice) {
+                $labels[slugify($subservice)] = $subservice;
+            }
+        }
+        echo json_encode($labels, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    ?>;
 
-    // Mensaje de "sin resultados"
+    const items = [...section.querySelectorAll('.product-wrapper')].map((wrapper, index) => {
+        const priceNode = wrapper.querySelector('.new-price') || wrapper.querySelector('.price-cut');
+        const categories = new Set([
+            ...(wrapper.dataset.categorias || '').split(/\s+/),
+            wrapper.dataset.servicio || ''
+        ].filter(Boolean));
+        const categoryLabels = [...categories].map(slug => catLabels[slug] || slug).join(' ');
+        const text = norm([
+            wrapper.querySelector('.product-details')?.textContent || '',
+            wrapper.querySelector('.product-description')?.textContent || '',
+            wrapper.dataset.keywords || '',
+            categoryLabels
+        ].join(' '));
+        return {
+            column: wrapper.closest('[class*="col-"]'),
+            wrapper,
+            index,
+            name: norm(wrapper.querySelector('.product-details')?.textContent || ''),
+            price: parsePrice(priceNode?.textContent),
+            rating: wrapper.querySelectorAll('.ratings svg path[fill="#FFA800"]').length,
+            text,
+            categories,
+            marcas: new Set((wrapper.dataset.marcas || '').split(/\s+/).filter(Boolean)),
+            colores: new Set((wrapper.dataset.colores || '').split(/\s+/).filter(Boolean)),
+            tallas: new Set((wrapper.dataset.tallas || '').split(/\s+/).filter(Boolean))
+        };
+    });
+
     const empty = document.createElement('div');
     empty.className = 'col-lg-12';
     empty.style.display = 'none';
     empty.innerHTML = '<p class="text-center py-5">No se encontraron productos con los filtros seleccionados.</p>';
-    section.querySelector('.row').appendChild(empty);
+    grid.appendChild(empty);
 
-    // Nombres legibles de cada categoría (sidebar + servicios y subservicios del menú)
-    const catLabels = <?php
-        $catLabels = categorias();
-        foreach (servicios() as $s) {
-            $catLabels[$s['slug']] = $s['nombre'];
-            foreach ($s['subservicios'] as $sub) {
-                $catLabels[slugify($sub)] = $sub;
-            }
-        }
-        echo json_encode($catLabels, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
-    ?>;
+    const checkboxGroups = [...document.querySelectorAll('.sidebar .sidebar-wrapper')].map(wrapper => ({
+        heading: wrapper.querySelector('.wrapper-heading')?.textContent.trim() || '',
+        inputs: [...wrapper.querySelectorAll('input[type="checkbox"]')]
+    }));
+    const getInputs = heading => checkboxGroups.find(group => group.heading === heading)?.inputs || [];
+    const categoryInputs = getInputs('Categorías');
+    const brandInputs = getInputs('Marcas');
+    const colorInputs = getInputs('Color');
+    const sizeInputs = getInputs('Talla');
+    const allInputs = [...categoryInputs, ...brandInputs, ...colorInputs, ...sizeInputs];
 
-    function filtrar(query, selectedCategories) {
-        const words = norm(query).split(/\s+/).filter(Boolean);
-        const hasFilters = words.length > 0 || selectedCategories.length > 0;
-        let visibles = 0;
-
-        items.forEach(it => {
-            const matchesQuery = words.every(w => it.text.includes(w));
-            const matchesCategory = !selectedCategories.length
-                || selectedCategories.some(category => it.categories.has(category));
-            const ok = matchesQuery && matchesCategory;
-            it.col.style.display = ok ? '' : 'none';
-            if (ok) visibles++;
-        });
-
-        if (resultTxt) {
-            if (words.length) {
-                resultTxt.textContent = `${visibles} resultado(s) para "${query}"`;
-            } else if (selectedCategories.length) {
-                const nombres = selectedCategories.map(c => catLabels[c] || c).join(', ');
-                resultTxt.textContent = `${visibles} resultado(s) en "${nombres}"`;
-            } else {
-                resultTxt.textContent = `Mostrando 1–${items.length} de ${items.length} resultados`;
-            }
-        }
-        empty.style.display = (hasFilters && visibles === 0) ? '' : 'none';
-        if (dealBox) dealBox.style.display = hasFilters ? 'none' : '';
-    }
+    const prices = items.map(item => item.price);
+    const priceMin = Math.min(...prices);
+    const priceMax = Math.max(...prices);
+    let range = [priceMin, priceMax];
+    let forcedService = '';
 
     const params = new URLSearchParams(location.search);
-    const q = params.get('q') || '';
-    const service = params.get('servicio') || '';
-    const serviceInput = categoryInputs.find(input => input.id === service);
+    const initialQuery = params.get('q') || '';
+    forcedService = params.get('servicio') || '';
+    const serviceInput = categoryInputs.find(input => input.id === forcedService);
     if (serviceInput) serviceInput.checked = true;
-    // Servicios del menú sin checkbox propio en el sidebar (ej. Refacciones, Filamentos)
-    const hasServiceCheckbox = categoryInputs.some(input => input.id === service);
+    if (searchInput) searchInput.value = initialQuery;
 
-    const input = document.getElementById('search-input');
-    const updateResults = () => {
-        const selectedCategories = categoryInputs
-            .filter(category => category.checked)
-            .map(category => category.id);
-        if (service && !hasServiceCheckbox && !selectedCategories.includes(service)) {
-            selectedCategories.push(service);
+    const selectedValues = inputs => inputs.filter(input => input.checked).map(input => input.id);
+    const matchesSet = (item, key, values) => !values.length || values.some(value => item[key].has(value));
+
+    function updateResults() {
+        const query = norm(searchInput?.value || '');
+        const words = query.split(/\s+/).filter(Boolean);
+        const categories = [...new Set([
+            ...selectedValues(categoryInputs),
+            ...(forcedService && !serviceInput ? [forcedService] : [])
+        ])];
+        const marcas = selectedValues(brandInputs);
+        const colores = selectedValues(colorInputs);
+        const tallas = selectedValues(sizeInputs);
+        const hasFilters = Boolean(words.length || categories.length || marcas.length || colores.length || tallas.length
+            || range[0] > priceMin || range[1] < priceMax);
+
+        const visible = items.filter(item => {
+            const matchesQuery = words.every(word => item.text.includes(word));
+            const matchesPrice = item.price >= range[0] && item.price <= range[1];
+            return matchesQuery && matchesPrice
+                && matchesSet(item, 'categories', categories)
+                && matchesSet(item, 'marcas', marcas)
+                && matchesSet(item, 'colores', colores)
+                && matchesSet(item, 'tallas', tallas);
+        });
+
+        const order = sortSelect.value;
+        const sorted = [...items].sort((a, b) => {
+            if (order === 'price-asc') return a.price - b.price || a.index - b.index;
+            if (order === 'price-desc') return b.price - a.price || a.index - b.index;
+            if (order === 'name-asc') return a.name.localeCompare(b.name, 'es') || a.index - b.index;
+            if (order === 'name-desc') return b.name.localeCompare(a.name, 'es') || a.index - b.index;
+            if (order === 'rating-desc') return b.rating - a.rating || a.index - b.index;
+            return a.index - b.index;
+        });
+
+        const visibleSet = new Set(visible);
+        sorted.forEach(item => {
+            grid.appendChild(item.column);
+            item.column.style.display = visibleSet.has(item) ? '' : 'none';
+        });
+        grid.appendChild(empty);
+
+        if (resultText) {
+            resultText.textContent = visible.length
+                ? `1–${visible.length} de ${visible.length} resultados.`
+                : '0 de 0 resultados.';
         }
-        filtrar(input?.value || q, selectedCategories);
-    };
-
-    if (input) {
-        input.value = q;
-        input.addEventListener('input', updateResults);
+        empty.style.display = (hasFilters && !visible.length) ? '' : 'none';
     }
-    categoryInputs.forEach(category => category.addEventListener('change', updateResults));
+
+    function syncRange(values) {
+        range = [Number(values[0]), Number(values[1])];
+        if (minLabel) minLabel.textContent = `Precio mínimo: ${money(range[0])}`;
+        if (maxLabel) maxLabel.textContent = `Precio máximo: ${money(range[1])}`;
+        updateResults();
+    }
+
+    if (sliderElement?.noUiSlider) {
+        sliderElement.noUiSlider.off('update');
+        sliderElement.noUiSlider.updateOptions({
+            start: [priceMin, priceMax],
+            range: { min: priceMin, max: priceMax },
+            step: 0.01,
+            format: {
+                from: value => Number(value),
+                to: value => Number(value).toFixed(2)
+            }
+        }, false);
+        sliderElement.noUiSlider.on('update', syncRange);
+        syncRange([priceMin, priceMax]);
+    } else {
+        syncRange(range);
+    }
+
+    function clearFilters() {
+        allInputs.forEach(input => { input.checked = false; });
+        forcedService = '';
+        if (searchInput) searchInput.value = '';
+        if (sortSelect) sortSelect.value = 'default';
+        if (sortLabel) sortLabel.textContent = 'Predeterminado';
+        if (sliderElement?.noUiSlider) {
+            sliderElement.noUiSlider.set([priceMin, priceMax]);
+        }
+        syncRange([priceMin, priceMax]);
+    }
+
+    if (searchInput) searchInput.addEventListener('input', updateResults);
+    allInputs.forEach(input => input.addEventListener('change', updateResults));
+    sortSelect?.addEventListener('change', () => {
+        if (sortLabel) sortLabel.textContent = sortSelect.options[sortSelect.selectedIndex].textContent;
+        updateResults();
+    });
+    clearButton?.addEventListener('click', clearFilters);
     updateResults();
 });
 </script>
