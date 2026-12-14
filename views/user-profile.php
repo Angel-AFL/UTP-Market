@@ -1,28 +1,25 @@
-<?php
-$isEmpresasTab = isset($_GET['vista']) || (isset($_GET['tab']) && $_GET['tab'] === 'empresas');
-$activeDashboardTitle = $isEmpresasTab ? 'Gestión de Empresas' : 'Panel de Control';
-?>
 <!--------------- blog-tittle-section---------------->
-    <section class="blog about-blog">
-        <div class="container">
-            <div class="blog-bradcrum">
-                <span><a href="/">Home</a></span>
-                <span class="devider">/</span>
-                <span><a href="#">Dashboard</a></span>
-            </div>
-            <div class="blog-heading about-heading">
-                <h1 class="heading">User Dashboard</h1>
-            </div>
+<section class="blog about-blog">
+    <div class="container">
+        <div class="blog-bradcrum">
+            <span><a href="/">Home</a></span>
+            <span class="devider">/</span>
+            <span><a href="#">Dashboard</a></span>
         </div>
-    </section>
-    <!--------------- blog-tittle-section-end---------------->
+        <div class="blog-heading about-heading">
+            <h1 class="heading">User Dashboard</h1>
+        </div>
+    </div>
+</section>
+<!--------------- blog-tittle-section-end---------------->
+
 
     <!---------------user-profile-section---------------->
     <section class="user-profile footer-padding">
         <div class="container">
             <div class="user-profile-section">
                 <div class="dashboard-heading ">
-                    <h5 class="dashboard-title" id="dashboardActiveTitle"><?= $activeDashboardTitle ?></h5>
+                    <h5 class="dashboard-title">Change Password</h5>
                     <div class="dashboard-switch">
                         <span class="text">Switch Dashboard</span>
                         <span onclick="switchDashboard()" class="switch-icon"></span>
@@ -33,9 +30,9 @@ $activeDashboardTitle = $isEmpresasTab ? 'Gestión de Empresas' : 'Panel de Cont
                         aria-orientation="vertical">
 
                         <!-- nav-buttons -->
-                        <button class="nav-link <?= !$isEmpresasTab ? 'active' : '' ?>" id="v-pills-home-tab" data-bs-toggle="pill"
+                        <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill"
                             data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home"
-                            aria-selected="<?= !$isEmpresasTab ? 'true' : 'false' ?>">
+                            aria-selected="true">
                             <span>
                                 <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -68,23 +65,6 @@ $activeDashboardTitle = $isEmpresasTab ? 'Gestión de Empresas' : 'Panel de Cont
                             </span>
                             <span class="text">
                                 Parsonal Info
-                            </span>
-                        </button>
-
-                        <button class="nav-link <?= $isEmpresasTab ? 'active' : '' ?>" id="v-pills-empresas-tab" data-bs-toggle="pill"
-                            data-bs-target="#v-pills-empresas" type="button" role="tab" aria-controls="v-pills-empresas"
-                            aria-selected="<?= $isEmpresasTab ? 'true' : 'false' ?>">
-                            <span>
-                                <svg width="14" height="19" viewBox="0 0 14 19" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M9.96898 10.7061H3.78814C1.6967 10.7061 0.00346265 12.4028 0 14.4942V18.3481H13.7606V14.4942C13.7571 12.4028 12.0604 10.7061 9.96898 10.7061Z" />
-                                    <path
-                                        d="M6.88098 9.17603C9.41488 9.17603 11.469 7.12191 11.469 4.58802C11.469 2.05412 9.41488 0 6.88098 0C4.34709 0 2.29297 2.05412 2.29297 4.58802C2.29297 7.12191 4.34709 9.17603 6.88098 9.17603Z" />
-                                </svg>
-                            </span>
-                            <span class="text">
-                                Empresas 
                             </span>
                         </button>
 
@@ -233,27 +213,20 @@ $activeDashboardTitle = $isEmpresasTab ? 'Gestión de Empresas' : 'Panel de Cont
                             </span>
                         </button>
 
-                        <div class="nav-link">
-                            <a href="/login">
-                                <span>
-                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M7.50224 15.7537C7.50224 16.0247 7.50895 16.2465 7.5 16.4683C7.4597 17.5682 6.52164 18.2515 5.4806 17.9155C4.00075 17.4383 2.52761 16.9387 1.05448 16.4392C0.380597 16.2107 0 15.6641 0 14.9405C0 10.4892 0 6.03569 0.00223881 1.58218C0.00223881 0.627852 0.629104 0.00955666 1.59403 0.00731646C4.28731 0.00283606 6.98284 -0.00164434 9.67612 0.000595862C11.0104 0.00283606 11.9798 0.961641 12 2.29904C12.0112 2.99126 12.0067 3.68124 12 4.37347C11.9955 4.90439 11.6933 5.25162 11.2478 5.25162C10.8022 5.25386 10.4955 4.90663 10.491 4.37571C10.4843 3.69693 10.4933 3.0159 10.4888 2.33712C10.4843 1.79276 10.209 1.50153 9.67388 1.49705C8.72463 1.48585 7.77761 1.49481 6.82836 1.49481C6.72313 1.49481 6.61791 1.49481 6.46791 1.49481C6.51492 1.55081 6.53284 1.59114 6.56418 1.60682C7.24254 1.91597 7.51119 2.46481 7.51119 3.1884C7.50672 6.72791 7.50895 10.2674 7.50895 13.8069C7.50895 13.9436 7.50895 14.0802 7.50895 14.2415C8.32164 14.2415 9.09179 14.2662 9.8597 14.2303C10.2649 14.2124 10.4888 13.8898 10.491 13.4396C10.4978 12.5031 10.4955 11.5645 10.4933 10.6259C10.4933 10.2854 10.594 10.0008 10.9119 9.83507C11.3888 9.58865 11.9754 9.89332 11.9888 10.4511C12.0179 11.5511 12.0493 12.6577 11.9664 13.7532C11.8746 14.9494 10.9052 15.7447 9.69403 15.7514C8.97537 15.7559 8.26343 15.7537 7.50224 15.7537Z" />
-                                    </svg>
-                                </span>
-                                <span class="text">
-                                    Logout
-                                </span>
-                            </a>
-                        </div>
-
+                    <div class="nav-link">
+                        <a href="/login">
+                            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-7h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="text">Logout</span>
+                        </a>
                     </div>
+                </div>
+                <!-- ============ FIN MENÚ LATERAL ============ -->
 
-                    <!-- nav-content -->
-                    <div class="tab-content nav-content" id="v-pills-tabContent" style="flex: 1 0%;">
 
-                        <div class="tab-pane fade <?= !$isEmpresasTab ? 'show active' : '' ?>" id="v-pills-home" role="tabpanel"
+                <!-- ============ CONTENIDO DE LAS PESTAÑAS ============ -->
+                <div class="tab-content nav-content" id="v-pills-tabContent" style="flex: 1 0%;">
+
+                        <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel"
                             aria-labelledby="v-pills-home-tab" tabindex="0">
                             <!-- [Contenido de Home omitido por brevedad, se mantiene igual] -->
                         </div>
@@ -263,459 +236,1255 @@ $activeDashboardTitle = $isEmpresasTab ? 'Gestión de Empresas' : 'Panel de Cont
                             <!-- [Contenido de Profile omitido por brevedad, se mantiene igual] -->
                         </div>
 
-                        <?php require __DIR__ . '/empresas/index.php'; ?>
+                    <!-- Empresas (el panel con id="v-pills-empresas" vive en empresas/index.php) -->
+                    <?php require __DIR__ . '/empresas/index.php'; ?>
 
-                        <div class="tab-pane fade" id="v-pills-payment" role="tabpanel"
-                            aria-labelledby="v-pills-order-tab" tabindex="0">
-                            <!-- [Contenido de Payment omitido por brevedad, se mantiene igual] -->
-                        </div>
+                    <!-- Payment Method -->
+                    <div class="tab-pane fade" id="v-pills-payment" role="tabpanel"
+                        aria-labelledby="v-pills-payment-tab" tabindex="0">
+                        <!-- TU CONTENIDO DE PAYMENT -->
+                    </div>
 
-                        <!-- NUEVA VISTA / TAB-PANE PARA CRUD DE PRODUCTOS -->
-                        <!-- NUEVA VISTA / TAB-PANE PARA CRUD DE PRODUCTOS -->
-                        <div class="tab-pane fade" id="v-pills-products" role="tabpanel"
+<!-- ===== PESTAÑA MANAGE PRODUCTS ===== -->
+<div class="tab-pane fade" id="v-pills-products" role="tabpanel"
     aria-labelledby="v-pills-products-tab" tabindex="0">
     <div class="cart-section">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h5 class="heading">Product Management </h5>
-            <button type="button" class="shop-btn" data-ap-open>Add New Product</button>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+            <h5 class="heading">Product Management</h5>
+            <button type="button" class="shop-btn" data-ap-open>Agregar productos</button>
         </div>
         <?php include __DIR__ . '/agregar_producto.php'; ?>
 
+        <!-- Filtros: búsqueda por nombre y empresa -->
+        <section class="filtros-productos" id="filtros-busqueda-productos">
+            <div class="filtro-campo filtro-busqueda">
+                <label for="buscar-producto">
+                    <span aria-hidden="true">⌕</span>
+                    Buscar producto por nombre
+                </label>
+                <input type="search" id="buscar-producto" class="control-filtro"
+                    placeholder="Escribe el nombre del producto..." autocomplete="off">
+            </div>
 
-<!-- Filtros independientes: búsqueda por nombre y categoría visual -->
-<section class="filtros-productos" id="filtros-busqueda-productos">
+            <div class="filtro-campo filtro-categoria">
+                <label for="empresa-producto">
+                    <span aria-hidden="true">◇</span>
+                    Empresa
+                </label>
+                <select id="empresa-producto" class="control-filtro">
+                    <option value="">Todas las empresas</option>
+                </select>
+            </div>
 
-    <div class="filtro-campo filtro-busqueda">
-        <label for="buscar-producto">
-            <span aria-hidden="true">⌕</span>
-            Buscar producto por nombre
-        </label>
+            <p id="mensaje-busqueda-productos" class="mensaje-filtro" role="status" aria-live="polite">
+                Escribe un nombre para buscar productos.
+            </p>
+        </section>
 
-        <input
-            type="search"
-            id="buscar-producto"
-            class="control-filtro"
-            placeholder="Escribe el nombre del producto..."
-            autocomplete="off"
-        >
+        <style>
+            .filtros-productos {
+                display: grid;
+                grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+                gap: 22px;
+                padding: 24px;
+                margin: 22px 0;
+                background: #f8f9ff;
+                border: 1px solid #e5e9fb;
+                border-radius: 18px;
+                box-sizing: border-box;
+            }
+            .filtro-campo { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+            .filtro-campo label { color: #564d24; font-size: 15px; font-weight: 700; letter-spacing: .1px; }
+            .filtro-campo label span { color: #b67f1a; margin-right: 7px; font-size: 19px; }
+            .control-filtro {
+                width: 100%; min-height: 49px; padding: 12px 15px; background: #fff;
+                border: 1px solid #dce2f2; border-radius: 12px; color: #615724;
+                font: inherit; font-size: 14px; outline: none; box-sizing: border-box;
+                transition: border-color .2s, box-shadow .2s;
+            }
+            .control-filtro::placeholder { color: #929bb0; }
+            .control-filtro:focus { border-color: #f1bb63; box-shadow: 0 0 0 4px rgba(154, 112, 45, 0.12); }
+            .mensaje-filtro {
+                grid-column: 1 / -1; margin: 0; padding: 12px 15px; border-radius: 10px;
+                background: #edf2ff; color: #8d7b52; font-size: 13px; line-height: 1.5;
+            }
+
+            /* Modal "Ver" */
+            .view-product-modal .modal-main {
+                max-width: 580px; width: 92%; background: #ffffff; border-radius: 24px;
+                padding: 35px; box-shadow: 0 20px 40px rgba(45, 55, 72, 0.12); border: 1px solid #edf2f7;
+            }
+            .view-product-header {
+                display: flex; align-items: center; gap: 18px; margin-bottom: 25px;
+                padding-bottom: 20px; border-bottom: 1px solid #f1f5f9;
+            }
+            .view-product-thumb {
+                width: 90px; height: 90px; border-radius: 16px; object-fit: cover;
+                border: 2px solid #f8fafc; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            }
+            .view-product-title-area h4 { margin: 0 0 6px 0; font-size: 20px; font-weight: 700; color: #1e293b; }
+            .view-product-badge {
+                display: inline-block; padding: 4px 12px; background: #ecfdf5; color: #059669;
+                font-size: 12px; font-weight: 600; border-radius: 20px;
+            }
+            .view-details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+            .view-detail-card {
+                background: #f8fafc; padding: 14px; border-radius: 14px;
+                border: 1px solid #f1f5f9; text-align: center;
+            }
+            .view-detail-card span.label, .view-detail-box span.label {
+                display: block; font-size: 11px; color: #64748b; margin-bottom: 6px;
+                text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;
+            }
+            .view-detail-card span.value { font-size: 16px; color: #0f172a; font-weight: 700; word-break: break-word; }
+            .view-detail-box {
+                background: #f8fafc; padding: 18px; border-radius: 14px;
+                border: 1px solid #f1f5f9; margin-bottom: 25px;
+            }
+            .view-detail-box p { margin: 0; font-size: 14px; color: #334155; line-height: 1.6; word-break: break-word; }
+
+            .sin-resultados td { text-align: center; padding: 30px; color: #8d7b52; }
+
+            /* ---------- CRUD de productos: diseño (todo limitado a esta pestaña) ----------
+               Se adapta al ancho REAL disponible (no al de la ventana), así que
+               funciona igual con o sin el menú lateral. */
+            #v-pills-products .pm-scope { container-name: pm; container-type: inline-size; min-width: 0; }
+
+            #v-pills-products .pm-card {
+                background: #fff; border: 1px solid #e8ebf3; border-radius: 18px;
+                box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 10px 28px rgba(16, 24, 40, .05);
+                overflow: hidden;
+            }
+            #v-pills-products .pm-card-head {
+                display: flex; align-items: center; justify-content: space-between; gap: 12px;
+                padding: 16px 20px; border-bottom: 1px solid #e8ebf3;
+            }
+            #v-pills-products .pm-card-title { font-size: 16px; font-weight: 700; color: #1f2937; }
+            #v-pills-products .pm-count {
+                padding: 3px 12px; border-radius: 999px; background: #f1f5f9; color: #475569;
+                font-size: 12px; font-weight: 600; white-space: nowrap;
+            }
+
+            #v-pills-products .pm-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; }
+            #v-pills-products .pm-table td {
+                min-width: 0; padding: 16px 14px; vertical-align: middle; text-align: left;
+                background: transparent; border: 0; border-bottom: 1px solid #eef0f6;
+                overflow-wrap: anywhere; word-break: break-word;
+            }
+            #v-pills-products .pm-table .table-top-row td { background: #f7f8fc; padding: 12px 14px; border-bottom: 1px solid #e8ebf3; }
+            #v-pills-products .pm-table .table-heading { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .4px; color: #64748b;
+                white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+            #v-pills-products .pm-table .table-wrapper-center { display: flex; align-items: center; justify-content: flex-start; }
+            /* El fondo y el resaltado los controla la FILA completa; las celdas siempre transparentes */
+            #v-pills-products .pm-table tr.ticket-row {
+                background: #fff; border: 0; box-shadow: none; transform: none; margin: 0; padding: 0;
+                transition: background .15s;
+            }
+            #v-pills-products .pm-table tr.ticket-row:hover { background: #fafbff; }
+            #v-pills-products .pm-table tr.ticket-row td,
+            #v-pills-products .pm-table tr.ticket-row:hover td,
+            #v-pills-products .pm-table tr.table-top-row td {
+                background: transparent; box-shadow: none; transform: none; margin: 0; height: auto;
+            }
+            #v-pills-products .pm-table tr.table-top-row { background: #f7f8fc; }
+
+            /* Distribución en cuadrícula: los anchos de las columnas son fijos y no dependen del tema */
+            #v-pills-products .pm-table { --pm-cols: minmax(0, 1fr) 120px 140px 100px 252px; }
+            #v-pills-products .pm-table,
+            #v-pills-products .pm-table tbody { display: block; width: 100%; }
+            #v-pills-products .pm-table colgroup { display: none; }
+            #v-pills-products .pm-table tr.table-top-row,
+            #v-pills-products .pm-table tr.ticket-row { display: grid; grid-template-columns: var(--pm-cols); align-items: stretch; }
+            #v-pills-products .pm-table tr.table-top-row td,
+            #v-pills-products .pm-table tr.ticket-row td { width: auto; min-width: 0; }
+            #v-pills-products .pm-table tr.sin-resultados { display: block; }
+            #v-pills-products .pm-table .pm-extra:not([hidden]) { display: block; }
+            #v-pills-products .pm-table .pm-extra td { display: block; width: 100%; box-sizing: border-box; }
+
+            /* Producto: imagen + nombre */
+            #v-pills-products .pm-table .wrapper { display: flex; align-items: center; gap: 14px; min-width: 0; }
+            #v-pills-products .pm-table .wrapper-img { flex: 0 0 60px; width: 60px; height: 60px; margin: 0; }
+            #v-pills-products .pm-table .wrapper-img img {
+                width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 14px;
+                border: 1px solid #eef0f6; background: #f1f5f9;
+            }
+            #v-pills-products .pm-table .wrapper-content { min-width: 0; }
+            #v-pills-products .pm-table h5.heading { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; color: #1f2937; }
+
+            /* Empresa y calificación */
+            #v-pills-products .pm-chip {
+                display: inline-block; max-width: 100%; padding: 4px 11px; border-radius: 999px;
+                background: #fdf6e7; color: #8a5d0c; font-size: 13px; font-weight: 600; line-height: 1.4;
+            }
+            #v-pills-products .pm-rating {
+                display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+                background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+                font-size: 13px; font-weight: 700; white-space: nowrap; overflow-wrap: normal; word-break: normal;
+            }
+            #v-pills-products .pm-star { color: #f59e0b; }
+
+            /* Precio */
+            #v-pills-products .pm-price { font-size: 15px; font-weight: 700; color: #1f2937; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+
+            /* Acciones */
+            #v-pills-products .pm-actions { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; }
+            #v-pills-products .pm-btn {
+                display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: 0 0 36px;
+                border-radius: 10px; border: 1px solid #e5e7eb; background: #fff;
+                transition: background .15s, border-color .15s;
+            }
+            #v-pills-products .pm-btn.view:hover   { background: #eff6ff; border-color: #bfdbfe; }
+            #v-pills-products .pm-btn.edit:hover   { background: #f3f4f6; border-color: #d1d5db; }
+            #v-pills-products .pm-btn.delete:hover { background: #fef2f2; border-color: #fecaca; }
+            #v-pills-products .pm-more {
+                display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; min-width: 84px; padding: 0 14px; flex: 0 0 auto; white-space: nowrap;
+                border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; color: #475569;
+                font-size: 13px; font-weight: 600; cursor: pointer;
+                transition: background .15s, border-color .15s, color .15s;
+            }
+            #v-pills-products .pm-more::after {
+                content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+                transform: rotate(45deg) translateY(-2px); transition: transform .2s;
+            }
+            #v-pills-products .pm-more:hover { background: #f8fafc; }
+            #v-pills-products .pm-more[aria-expanded="true"] { background: #fdf6e7; border-color: #f1d9a8; color: #8a5d0c; }
+            #v-pills-products .pm-more[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-2px); }
+            #v-pills-products .pm-btn:focus-visible,
+            #v-pills-products .pm-more:focus-visible { outline: 2px solid #f1bb63; outline-offset: 2px; }
+
+            /* Panel "Más" */
+            #v-pills-products .pm-extra[hidden] { display: none; }
+            #v-pills-products .pm-extra td { background: #f9fafd; padding: 18px 20px; border-bottom: 1px solid #e8ebf3; }
+            #v-pills-products .pm-extra-grid {
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+                animation: pmOpen .2s ease-out;
+            }
+            #v-pills-products .pm-extra-item { background: #fff; border: 1px solid #e8ebf3; border-radius: 12px; padding: 12px 14px; min-width: 0; }
+            #v-pills-products .pm-extra-item .label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: #64748b; }
+            #v-pills-products .pm-extra-item .value { font-size: 14px; color: #0f172a; overflow-wrap: anywhere; word-break: break-all; }
+            #v-pills-products .pm-extra-item a { color: #2563eb; text-decoration: underline; }
+            #v-pills-products .pm-extra-item .value.pm-extra-text { word-break: normal; overflow-wrap: anywhere; line-height: 1.6; color: #334155; }
+            #v-pills-products .pm-extra-wide { grid-column: 1 / -1; }
+            @keyframes pmOpen { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+            @media (prefers-reduced-motion: reduce) {
+                #v-pills-products .pm-extra-grid { animation: none; }
+                #v-pills-products .pm-more::after, #v-pills-products .pm-btn, #v-pills-products .pm-more { transition: none; }
+            }
+
+            /* Sin resultados / error */
+            #v-pills-products .pm-table .sin-resultados td { text-align: center; padding: 44px 14px; color: #8d7b52; }
+            #v-pills-products .pm-table .sin-resultados strong { display: block; margin-bottom: 4px; font-size: 15px; color: #564d24; }
+            #v-pills-products .pm-table .sin-resultados span { font-size: 13px; }
+
+            /* ---- Modo tabla: celdas con el alto de la fila y contenido centrado ---- */
+            @container pm (min-width: 860px) {
+                #v-pills-products .pm-table tr.ticket-row td,
+                #v-pills-products .pm-table tr.table-top-row td { display: flex; align-items: center; }
+                #v-pills-products .pm-table tr.ticket-row td .wrapper,
+                #v-pills-products .pm-table tr.ticket-row td .table-wrapper-center { min-width: 0; }
+            }
+
+            /* ---- Poco espacio: cada producto es una tarjeta ---- */
+            @container pm (max-width: 859px) {
+                #v-pills-products .pm-card { background: transparent; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+                #v-pills-products .pm-card-head { padding: 0 2px 12px; border-bottom: 0; }
+
+                #v-pills-products .pm-table,
+                #v-pills-products .pm-table tbody { display: block; width: 100%; }
+                #v-pills-products .pm-table colgroup,
+                #v-pills-products .pm-table tr.table-top-row { display: none; }
+
+                #v-pills-products .pm-table tr.ticket-row {
+                    display: flex; flex-wrap: wrap; align-items: center;
+                    background: #fff; border: 1px solid #e8ebf3; border-radius: 16px;
+                    padding: 6px 0 0; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+                }
+                #v-pills-products .pm-table .ticket-row td { display: block; width: auto; border: 0; padding: 6px 16px; }
+                #v-pills-products .pm-table .ticket-row:hover td { background: transparent; }
+                #v-pills-products .pm-table .ticket-row td.wrapper-product { flex: 1 0 100%; padding-top: 12px; }
+                #v-pills-products .pm-table .ticket-row td.pm-td-act {
+                    flex: 1 0 100%; margin-top: 6px; padding: 12px 16px; border-top: 1px solid #eef0f6;
+                }
+
+                #v-pills-products .pm-table .pm-extra:not([hidden]) { display: block; margin: -6px 0 12px; background: #f9fafd; border: 1px solid #e8ebf3; border-radius: 16px; }
+                #v-pills-products .pm-table .pm-extra td { display: block; width: 100%; border: 0; padding: 14px; box-sizing: border-box; }
+                #v-pills-products .pm-extra-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+                #v-pills-products .pm-table .sin-resultados { display: block; }
+                #v-pills-products .pm-table .sin-resultados td { display: block; width: 100%; background: #fff; border: 1px solid #e8ebf3; border-radius: 16px; box-sizing: border-box; }
+            }
+
+            @media (max-width: 650px) {
+                .filtros-productos { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+                .mensaje-filtro { grid-column: auto; }
+                .view-details-grid { grid-template-columns: 1fr; }
+                .view-product-header { flex-direction: column; align-items: flex-start; }
+            }
+        </style>
+
+        <!-- ================= Modal Editar Producto ================= -->
+        <div class="modal-wrapper product-modal">
+            <div onclick="modalAction('.product-modal')" class="anywhere-away"></div>
+            <div class="login-section account-section modal-main">
+                <div class="review-form">
+                    <div class="review-content">
+                        <h5 class="comment-title" id="product-modal-title">Editar</h5>
+                        <div class="close-btn">
+                            <img src="assets/images/homepage-one/close-btn.png"
+                                onclick="modalAction('.product-modal')" alt="close-btn">
+                        </div>
+                    </div>
+
+                    <!-- ID oculto del producto que se está editando -->
+                    <input type="hidden" id="prodid">
+
+                    <div class="review-form-name address-form">
+                        <label for="prodname" class="form-label">Product Name*</label>
+                        <input type="text" id="prodname" class="form-control" placeholder="Enter product name">
+                    </div>
+                    <div class="account-inner-form">
+                        <div class="review-form-name">
+                            <label for="prodempresa" class="form-label">Company*</label>
+                            <select id="prodempresa" class="form-control"></select>
+                        </div>
+                        <div class="review-form-name">
+                            <label for="prodresena" class="form-label">Review ID</label>
+                            <input type="number" id="prodresena" class="form-control" placeholder="0" min="0">
+                        </div>
+                    </div>
+                    <div class="account-inner-form">
+                        <div class="review-form-name">
+                            <label for="prodprice" class="form-label">Price ($)*</label>
+                            <input type="number" id="prodprice" class="form-control" placeholder="0.00" step="0.01" min="0">
+                        </div>
+                        <div class="review-form-name">
+                            <label for="prodrating" class="form-label">Rating (0-5)*</label>
+                            <input type="number" id="prodrating" class="form-control" placeholder="0.0" step="0.1" min="0" max="5">
+                        </div>
+                    </div>
+                    <div class="review-form-name address-form">
+                        <label for="proddesc" class="form-label">Description*</label>
+                        <textarea id="proddesc" cols="10" rows="3" class="form-control" placeholder="Write product description"></textarea>
+                    </div>
+                    <div class="review-form-name address-form">
+                        <label for="prodimg" class="form-label">Image URL</label>
+                        <input type="text" id="prodimg" class="form-control" placeholder="https://...">
+                    </div>
+                    <div class="review-form-name address-form">
+                        <label for="prodvideo" class="form-label">Video URL</label>
+                        <input type="text" id="prodvideo" class="form-control" placeholder="https://...">
+                    </div>
+                    <div class="login-btn text-center">
+                        <a href="#" id="btn-save-product" class="shop-btn">Save Product</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= Modal Visualizar Producto ================= -->
+        <div class="modal-wrapper view-product-modal">
+            <div onclick="modalAction('.view-product-modal')" class="anywhere-away"></div>
+            <div class="login-section account-section modal-main">
+                <div class="review-form">
+                    <div class="review-content">
+                        <h5 class="comment-title">Product Information</h5>
+                        <div class="close-btn">
+                            <img src="assets/images/homepage-one/close-btn.png"
+                                onclick="modalAction('.view-product-modal')" alt="close-btn">
+                        </div>
+                    </div>
+
+                    <div class="view-product-header">
+                        <img src="assets/images/homepage-one/product-img/product-img-1.webp" alt="Product" class="view-product-thumb" id="view-prod-img">
+                        <div class="view-product-title-area">
+                            <h4 id="view-prod-name"></h4>
+                            <span class="view-product-badge" id="view-prod-rating"></span>
+                        </div>
+                    </div>
+
+                    <div class="view-details-grid">
+                        <div class="view-detail-card">
+                            <span class="label">Price</span>
+                            <span class="value" id="view-prod-price"></span>
+                        </div>
+                        <div class="view-detail-card">
+                            <span class="label">Company</span>
+                            <span class="value" id="view-prod-empresa"></span>
+                        </div>
+                        <div class="view-detail-card">
+                            <span class="label">Review ID</span>
+                            <span class="value" id="view-prod-resena"></span>
+                        </div>
+                    </div>
+
+                    <div class="view-detail-box">
+                        <span class="label">Description</span>
+                        <p id="view-prod-desc"></p>
+                    </div>
+
+                    <div class="view-detail-box" id="view-prod-video-box" hidden>
+                        <span class="label">Video</span>
+                        <p><a id="view-prod-video" href="#" target="_blank" rel="noopener">Ver video</a></p>
+                    </div>
+
+                    <div class="login-btn text-center">
+                        <a href="#" onclick="modalAction('.view-product-modal')" class="shop-btn"
+                            style="background: #f1f5f9; color: #475569; border-radius: 12px; font-weight: 600;">Close</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= Tabla de productos (se llena con JS) ================= -->
+        <div class="pm-scope">
+            <div class="pm-card">
+                <div class="pm-card-head">
+                    <span class="pm-card-title">Listado de productos</span>
+                    <span class="pm-count" id="pm-count">0 productos</span>
+                </div>
+                <table class="pm-table">
+                    <colgroup>
+                        <col>
+                        <col style="width:130px">
+                        <col style="width:152px">
+                        <col style="width:100px">
+                        <col style="width:252px">
+                    </colgroup>
+                    <tbody id="products-table-body">
+                        <tr class="table-row table-top-row">
+                            <td class="table-wrapper wrapper-product"><h5 class="table-heading">PRODUCTO</h5></td>
+                            <td class="table-wrapper"><div class="table-wrapper-center"><h5 class="table-heading">EMPRESA</h5></div></td>
+                            <td class="table-wrapper"><div class="table-wrapper-center"><h5 class="table-heading">CALIFICACIÓN</h5></div></td>
+                            <td class="table-wrapper"><div class="table-wrapper-center"><h5 class="table-heading">PRECIO</h5></div></td>
+                            <td class="table-wrapper"><div class="table-wrapper-center"><h5 class="table-heading">ACCIONES</h5></div></td>
+                        </tr>
+                        <!-- Las filas se generan con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
+</div>
 
-    <div class="filtro-campo filtro-categoria">
-        <label for="categoria-producto">
-            <span aria-hidden="true">◇</span>
-            Categoría
-        </label>
+<script>
+(function () {
+    'use strict';
 
-        <select id="categoria-producto" class="control-filtro">
-            <option value="">Todas las categorías</option>
-        </select>
-    </div>
+    /* ---------- Configuración ---------- */
+    var API_URL = <?= json_encode(url('api/productos.php')) ?>;
+    var FALLBACK_IMG = 'assets/images/homepage-one/product-img/product-img-1.webp';
+    var EMPRESAS = {
+        1: 'Dope Prints',
+        3: 'NOVACUT',
+    };
 
-    <p id="mensaje-busqueda-productos"
-       class="mensaje-filtro"
-       role="status"
-       aria-live="polite">
-        Escribe un nombre para buscar productos.
-    </p>
+    var products = [];
+    var loadError = '';
 
-</section>
+    /* ---------- Referencias al DOM ---------- */
+    var tbody        = document.getElementById('products-table-body');
+    var inputBuscar  = document.getElementById('buscar-producto');
+    var selectFiltro = document.getElementById('empresa-producto');
+    var mensaje      = document.getElementById('mensaje-busqueda-productos');
+    var countEl      = document.getElementById('pm-count');
 
-<style>
-    .filtros-productos {
-        display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-        gap: 22px;
-        padding: 24px;
-        margin: 22px 0;
-        background: #f8f9ff;
-        border: 1px solid #e5e9fb;
-        border-radius: 18px;
-        box-sizing: border-box;
+    var f = {
+        id:      document.getElementById('prodid'),
+        name:    document.getElementById('prodname'),
+        empresa: document.getElementById('prodempresa'),
+        resena:  document.getElementById('prodresena'),
+        price:   document.getElementById('prodprice'),
+        rating:  document.getElementById('prodrating'),
+        desc:    document.getElementById('proddesc'),
+        img:     document.getElementById('prodimg'),
+        video:   document.getElementById('prodvideo'),
+        title:   document.getElementById('product-modal-title')
+    };
+
+    /* ---------- Utilidades ---------- */
+    function escapeHtml(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
     }
-
-    .filtro-campo {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        min-width: 0;
+    function money(n) { return '$' + Number(n).toFixed(2); }
+    function companyName(id) {
+        if (id === null || id === undefined || id === '') return 'Sin empresa';
+        return EMPRESAS[Number(id)] || ('Empresa #' + id);
     }
-
-    .filtro-campo label {
-        color: #564d24;
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: .1px;
-    }
-
-    .filtro-campo label span {
-        color: #b67f1a;
-        margin-right: 7px;
-        font-size: 19px;
-    }
-
-    .control-filtro {
-        width: 100%;
-        min-height: 49px;
-        padding: 12px 15px;
-        background: #fff;
-        border: 1px solid #dce2f2;
-        border-radius: 12px;
-        color: #615724;
-        font: inherit;
-        font-size: 14px;
-        outline: none;
-        box-sizing: border-box;
-        transition: border-color .2s, box-shadow .2s;
-    }
-
-    .control-filtro::placeholder {
-        color: #929bb0;
-    }
-
-    .control-filtro:focus {
-        border-color: #f1bb63;
-        box-shadow: 0 0 0 4px rgba(154, 112, 45, 0.12);
-    }
-
-    .mensaje-filtro {
-        grid-column: 1 / -1;
-        margin: 0;
-        padding: 12px 15px;
-        border-radius: 10px;
-        background: #edf2ff;
-        color: #8d7b52;
-        font-size: 13px;
-        line-height: 1.5;
-    }
-
-    /* ==========================================================
-       ESTILOS PREMIUM PARA EL MODAL DE VISUALIZACIÓN ("VER")
-       ========================================================== */
-    .view-product-modal .modal-main {
-        max-width: 580px;
-        width: 92%;
-        background: #ffffff;
-        border-radius: 24px;
-        padding: 35px;
-        box-shadow: 0 20px 40px rgba(45, 55, 72, 0.12);
-        border: 1px solid #edf2f7;
-    }
-
-    .view-product-header {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        margin-bottom: 25px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid #f1f5f9;
-    }
-
-    .view-product-thumb {
-        width: 90px;
-        height: 90px;
-        border-radius: 16px;
-        object-fit: cover;
-        border: 2px solid #f8fafc;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-
-    .view-product-title-area h4 {
-        margin: 0 0 6px 0;
-        font-size: 20px;
-        font-weight: 700;
-        color: #1e293b;
-    }
-
-    .view-product-badge {
-        display: inline-block;
-        padding: 4px 12px;
-        background: #ecfdf5;
-        color: #059669;
-        font-size: 12px;
-        font-weight: 600;
-        border-radius: 20px;
-    }
-
-    .view-details-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 15px;
-        margin-bottom: 20px;
-    }
-
-    .view-detail-card {
-        background: #f8fafc;
-        padding: 14px;
-        border-radius: 14px;
-        border: 1px solid #f1f5f9;
-        text-align: center;
-    }
-
-    .view-detail-card span.label {
-        display: block;
-        font-size: 11px;
-        color: #64748b;
-        margin-bottom: 6px;
-        text-transform: uppercase;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-    }
-
-    .view-detail-card span.value {
-        font-size: 16px;
-        color: #0f172a;
-        font-weight: 700;
-    }
-
-    .view-detail-box {
-        background: #f8fafc;
-        padding: 18px;
-        border-radius: 14px;
-        border: 1px solid #f1f5f9;
-        margin-bottom: 25px;
-    }
-
-    .view-detail-box span.label {
-        display: block;
-        font-size: 11px;
-        color: #64748b;
-        margin-bottom: 6px;
-        text-transform: uppercase;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-    }
-
-    .view-detail-box p {
-        margin: 0;
-        font-size: 14px;
-        color: #334155;
-        line-height: 1.6;
-    }
-
-    @media (max-width: 650px) {
-        .filtros-productos {
-            grid-template-columns: 1fr;
-            padding: 16px;
-            gap: 16px;
+    function findProduct(id) {
+        for (var i = 0; i < products.length; i++) {
+            if (products[i].id === id) return products[i];
         }
-        .mensaje-filtro {
-            grid-column: auto;
+        return null;
+    }
+    function isSafeUrl(u) { return /^(https?:\/\/|assets\/|\/)/i.test(u || ''); }
+
+    /* ---------- Select de empresa del formulario ---------- */
+    function fillEmpresaSelect() {
+        f.empresa.innerHTML = Object.keys(EMPRESAS).map(function (k) {
+            return '<option value="' + k + '">' + escapeHtml(EMPRESAS[k]) + '</option>';
+        }).join('');
+    }
+
+    /* ---------- Normaliza lo que devuelve la API ---------- */
+    function normalizarProducto(p) {
+        return {
+            id: Number(p.id),
+            name: p.nombre || 'Sin nombre',
+            price: Number(p.precio) || 0,
+            companyId: p.empresa_id === null || p.empresa_id === undefined ? null : Number(p.empresa_id),
+            resenaId: (function (r) { return r === null || r === undefined || r === '' ? null : Number(r); })(p.resena_id !== undefined ? p.resena_id : p['reseña_id']),
+            img: p.url_imagen || '',
+            video: p.url_video || '',
+            desc: p.descripcion || '',
+            rating: Number(p.calificacion) || 0
+        };
+    }
+
+    async function apiRequest(url, options) {
+        options = options || {};
+        options.headers = Object.assign({ 'Accept': 'application/json' }, options.headers || {});
+
+        var response = await fetch(url, options);
+        var data = await response.json().catch(function () { return {}; });
+
+        if (!response.ok) {
+            throw new Error(data.message || 'No se pudo completar la operación.');
         }
-        .view-details-grid {
-            grid-template-columns: 1fr;
+        return data;
+    }
+
+    /* ---------- Filtro de empresas (según los productos cargados) ---------- */
+    function fillCompanyFilter() {
+        var current = selectFiltro.value;
+        var ids = [];
+
+        products.forEach(function (p) {
+            if (p.companyId !== null && ids.indexOf(p.companyId) === -1) ids.push(p.companyId);
+        });
+        ids.sort(function (a, b) { return a - b; });
+
+        selectFiltro.innerHTML = '<option value="">Todas las empresas</option>' +
+            ids.map(function (id) {
+                return '<option value="' + id + '">' + escapeHtml(companyName(id)) + '</option>';
+            }).join('');
+
+        selectFiltro.value = ids.some(function (id) { return String(id) === current; }) ? current : '';
+    }
+
+    /* ---------- Panel "Más": las demás columnas ---------- */
+    function linkOrDash(url) {
+        if (!url) return '—';
+        if (!isSafeUrl(url)) return escapeHtml(url);
+        return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(url) + '</a>';
+    }
+    function extraItem(label, value) {
+        return '<div class="pm-extra-item"><span class="label">' + label + '</span><span class="value">' + escapeHtml(value) + '</span></div>';
+    }
+    function extraHtml(p) {
+        return '<div class="pm-extra-grid">' +
+            extraItem('Reseña', p.resenaId || '—') +
+            '<div class="pm-extra-item pm-extra-wide"><span class="label">Descripción</span><span class="value pm-extra-text">' + escapeHtml(p.desc || 'Sin descripción.') + '</span></div>' +
+            '<div class="pm-extra-item pm-extra-wide"><span class="label">URL de la imagen</span><span class="value">' + linkOrDash(p.img) + '</span></div>' +
+            '<div class="pm-extra-item pm-extra-wide"><span class="label">URL del video</span><span class="value">' + linkOrDash(p.video) + '</span></div>' +
+        '</div>';
+    }
+
+    /* ---------- Render de la tabla ---------- */
+    function render() {
+        var text = inputBuscar.value.trim().toLowerCase();
+        var empresa = selectFiltro.value;
+
+        var list = products.filter(function (p) {
+            var okName = p.name.toLowerCase().indexOf(text) !== -1;
+            var okEmpresa = !empresa || String(p.companyId) === empresa;
+            return okName && okEmpresa;
+        });
+
+        // Conserva la fila de encabezados (la primera)
+        var header = tbody.querySelector('.table-top-row');
+        tbody.innerHTML = '';
+        tbody.appendChild(header);
+
+        if (loadError) {
+            var errorRow = document.createElement('tr');
+            errorRow.className = 'table-row sin-resultados';
+            errorRow.innerHTML = '<td colspan="5">' + escapeHtml(loadError) + '</td>';
+            tbody.appendChild(errorRow);
+            mensaje.textContent = loadError;
+            countEl.textContent = '0 productos';
+            return;
         }
-        .view-product-header {
-            flex-direction: column;
-            align-items: flex-start;
+
+        if (!list.length) {
+            var empty = document.createElement('tr');
+            empty.className = 'table-row sin-resultados';
+            empty.innerHTML = '<td colspan="5"><strong>No se encontraron productos.</strong><span>Prueba con otro nombre o empresa.</span></td>';
+            tbody.appendChild(empty);
+        }
+
+        list.forEach(function (p) {
+            var tr = document.createElement('tr');
+            tr.className = 'table-row ticket-row';
+            tr.innerHTML =
+                '<td class="table-wrapper wrapper-product">' +
+                    '<div class="wrapper">' +
+                        '<div class="wrapper-img"><img src="' + escapeHtml(p.img || FALLBACK_IMG) + '" alt="' + escapeHtml(p.name) + '"></div>' +
+                        '<div class="wrapper-content"><h5 class="heading">' + escapeHtml(p.name) + '</h5></div>' +
+                    '</div>' +
+                '</td>' +
+                '<td class="table-wrapper pm-td-emp" data-label="EMPRESA"><div class="table-wrapper-center"><span class="pm-chip">' + escapeHtml(companyName(p.companyId)) + '</span></div></td>' +
+                '<td class="table-wrapper pm-td-cal" data-label="CALIFICACIÓN"><div class="table-wrapper-center"><span class="pm-rating" aria-label="Rating ' + p.rating.toFixed(1) + ' of 5"><span class="pm-star" aria-hidden="true">★</span>' + p.rating.toFixed(1) + '</span></div></td>' +
+                '<td class="table-wrapper pm-td-price" data-label="PRECIO"><div class="table-wrapper-center"><span class="pm-price">' + money(p.price) + '</span></div></td>' +
+                '<td class="table-wrapper pm-td-act" data-label="ACCIONES">' +
+                    '<div class="pm-actions">' +
+                        '<button type="button" class="pm-more" data-action="more" aria-expanded="false">Más</button>' +
+                        '<a href="#" class="pm-btn view" data-action="view" data-id="' + p.id + '" title="View" aria-label="View">' +
+                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>' +
+                        '</a>' +
+                        '<a href="#" class="pm-btn edit" data-action="edit" data-id="' + p.id + '" title="Edit" aria-label="Edit">' +
+                            '<svg width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 2L16 7M2 16H7L16.5 6.5C17.3284 5.67157 17.3284 4.32843 16.5 3.5V3.5C15.6716 2.67157 14.3284 2.67157 13.5 3.5L4 13V16H2V14Z" stroke="#2D3748" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                        '</a>' +
+                        '<a href="#" class="pm-btn delete" data-action="delete" data-id="' + p.id + '" title="Delete" aria-label="Delete">' +
+                            '<svg width="14" height="14" viewBox="0 0 16 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.7879 5.95508C14.7102 6.91333 14.6353 7.84896 14.5582 8.7853C14.3801 10.9315 14.2028 13.0776 14.0219 15.2238C13.9604 15.9503 13.9208 16.6802 13.8176 17.4018C13.7074 18.1756 13.0827 18.719 12.3039 18.7225C9.39528 18.7352 6.48733 18.7367 3.57867 18.7218C2.71582 18.7176 2.09748 18.0823 2.01904 17.158C1.79291 14.4959 1.58161 11.8332 1.36254 9.17114C1.28269 8.19735 1.19859 7.22426 1.11733 6.25117C1.10955 6.15931 1.10673 6.06744 1.10107 5.95578C5.66688 5.95508 10.2171 5.95508 14.7879 5.95508Z" fill="#EB5757"/></svg>' +
+                        '</a>' +
+                    '</div>' +
+                '</td>';
+
+            // Si la imagen falla, usa la imagen por defecto
+            var rowImg = tr.querySelector('img');
+            if (rowImg) {
+                rowImg.addEventListener('error', function () {
+                    rowImg.onerror = null;
+                    rowImg.src = FALLBACK_IMG;
+                });
+            }
+
+            var extra = document.createElement('tr');
+            extra.className = 'pm-extra';
+            extra.hidden = true;
+            extra.innerHTML = '<td colspan="5">' + extraHtml(p) + '</td>';
+
+            tbody.appendChild(tr);
+            tbody.appendChild(extra);
+        });
+
+        countEl.textContent = list.length + (list.length === 1 ? ' producto' : ' productos');
+
+        if (!text && !empresa) {
+            mensaje.textContent = 'Escribe un nombre para buscar productos.';
+        } else {
+            mensaje.textContent = list.length + (list.length === 1 ? ' producto encontrado.' : ' productos encontrados.');
         }
     }
-</style>
 
-                                <!-- Modal para Crear/Editar Producto -->
-                                <div class="modal-wrapper product-modal">
-                                    <div onclick="modalAction('.product-modal')" class="anywhere-away"></div>
-                                    <div class="login-section account-section modal-main">
-                                        <div class="review-form">
-                                            <div class="review-content">
-                                                <h5 class="comment-title">Product Details</h5>
-                                                <div class="close-btn">
-                                                    <img src="assets/images/homepage-one/close-btn.png"
-                                                        onclick="modalAction('.product-modal')" alt="close-btn">
-                                                </div>
+    /* ---------- Mostrar más / menos ---------- */
+    function toggleMore(btn) {
+        var extra = btn.closest('tr').nextElementSibling;
+        var open = extra.hidden;
+        extra.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Menos' : 'Más';
+    }
+
+    /* ---------- Cargar productos desde la API ---------- */
+    async function loadProducts() {
+        loadError = '';
+        mensaje.textContent = 'Cargando productos...';
+        tbody.setAttribute('aria-busy', 'true');
+
+        try {
+            var data = await apiRequest(API_URL);
+            products = (Array.isArray(data) ? data : []).map(normalizarProducto);
+            fillCompanyFilter();
+        } catch (error) {
+            products = [];
+            loadError = error.message || 'No se pudieron cargar los productos.';
+            fillCompanyFilter();
+        } finally {
+            tbody.removeAttribute('aria-busy');
+        }
+
+        render();
+    }
+
+    /* ---------- Ver producto (usa los mismos datos ya cargados de la lista) ---------- */
+    function openView(p) {
+        document.getElementById('view-prod-img').src = p.img || FALLBACK_IMG;
+        document.getElementById('view-prod-name').textContent    = p.name;
+        document.getElementById('view-prod-rating').textContent  = '★ ' + p.rating.toFixed(1);
+        document.getElementById('view-prod-price').textContent   = money(p.price);
+        document.getElementById('view-prod-empresa').textContent = companyName(p.companyId);
+        document.getElementById('view-prod-resena').textContent  = p.resenaId || '—';
+        document.getElementById('view-prod-desc').textContent    = p.desc || 'Sin descripción.';
+
+        var videoBox  = document.getElementById('view-prod-video-box');
+        var videoLink = document.getElementById('view-prod-video');
+        if (p.video && isSafeUrl(p.video)) {
+            videoLink.href = p.video;
+            videoLink.textContent = 'Abrir video';
+            videoBox.hidden = false;
+        } else {
+            videoLink.removeAttribute('href');
+            videoBox.hidden = true;
+        }
+
+        modalAction('.view-product-modal');
+    }
+
+    /* ---------- Editar producto: precarga el formulario ---------- */
+    function openEdit(p) {
+        // Si la empresa del producto no está en la lista, la agrega al select
+        if (p.companyId !== null && !EMPRESAS[p.companyId]) {
+            var opt = document.createElement('option');
+            opt.value = p.companyId;
+            opt.textContent = companyName(p.companyId);
+            f.empresa.appendChild(opt);
+        }
+
+        f.title.textContent = 'Edit Product';
+        f.id.value      = p.id;
+        f.name.value    = p.name;
+        f.empresa.value = p.companyId === null ? '' : p.companyId;
+        f.resena.value  = p.resenaId || '';
+        f.price.value   = p.price;
+        f.rating.value  = p.rating;
+        f.desc.value    = p.desc;
+        f.img.value     = p.img;
+        f.video.value   = p.video;
+
+        modalAction('.product-modal');
+    }
+
+    /* ---------- Guardar cambios con PATCH ---------- */
+    async function saveProduct(e) {
+        e.preventDefault();
+
+        var id     = parseInt(f.id.value, 10);
+        var name   = f.name.value.trim();
+        var desc   = f.desc.value.trim();
+        var price  = parseFloat(f.price.value);
+        var rating = parseFloat(f.rating.value);
+
+        if (!id || !name || !desc || isNaN(price) || isNaN(rating) ||
+            price < 0 || rating < 0 || rating > 5) {
+            alert('Completa nombre, precio, calificación (0-5) y descripción con valores válidos.');
+            return;
+        }
+
+        var payload = {
+            id: id,
+            nombre: name,
+            empresa_id: f.empresa.value ? parseInt(f.empresa.value, 10) : null,
+            resena_id: f.resena.value ? parseInt(f.resena.value, 10) : null,
+            precio: price,
+            calificacion: rating,
+            descripcion: desc,
+            url_imagen: f.img.value.trim(),
+            url_video: f.video.value.trim()
+        };
+
+        try {
+            await apiRequest(API_URL, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            modalAction('.product-modal');
+            await loadProducts();   // vuelve a leer de la BD: la tabla y "Ver" muestran lo guardado
+        } catch (error) {
+            alert(error.message || 'No se pudo actualizar el producto.');
+        }
+    }
+
+    /* ---------- Eliminar producto con DELETE ---------- */
+    async function deleteProduct(p) {
+        if (!confirm('Delete "' + p.name + '"? Su imagen y video también se eliminarán si ningún otro producto los usa.')) return;
+
+        try {
+            await apiRequest(API_URL + '?id=' + encodeURIComponent(p.id), { method: 'DELETE' });
+            await loadProducts();
+        } catch (error) {
+            alert(error.message || 'No se pudo eliminar el producto.');
+        }
+    }
+
+    /* ---------- Eventos ---------- */
+    // Delegación: un solo listener para más / ver / editar / eliminar
+    tbody.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-action]');
+        if (!el) return;
+        e.preventDefault();
+
+        var action = el.getAttribute('data-action');
+        if (action === 'more') { toggleMore(el); return; }
+
+        var p = findProduct(parseInt(el.getAttribute('data-id'), 10));
+        if (!p) return;
+
+        if (action === 'view')   openView(p);
+        if (action === 'edit')   openEdit(p);
+        if (action === 'delete') deleteProduct(p);
+    });
+
+    document.getElementById('btn-save-product').addEventListener('click', saveProduct);
+    inputBuscar.addEventListener('input', render);
+    selectFiltro.addEventListener('change', render);
+    document.addEventListener('producto:creado', loadProducts);
+
+    /* ---------- Inicio ---------- */
+    fillEmpresaSelect();
+    loadProducts();
+})();
+</script>
+<!-- ===== FIN PESTAÑA MANAGE PRODUCTS ===== -->
+
+                    <!-- Demás pestañas: pega aquí tu contenido original -->
+                    <div class="tab-pane fade" id="v-pills-order" role="tabpanel" aria-labelledby="v-pills-order-tab" tabindex="0"><!-- Order --></div>
+                    <div class="tab-pane fade" id="v-pills-wishlist" role="tabpanel" aria-labelledby="v-pills-wishlist-tab" tabindex="0"><!-- Wishlist --></div>
+                    <div class="tab-pane fade" id="v-pills-address" role="tabpanel" aria-labelledby="v-pills-address-tab" tabindex="0"><!-- Address --></div>
+                    <div class="tab-pane fade" id="v-pills-review" role="tabpanel" aria-labelledby="v-pills-review-tab" tabindex="0"><!-- Reviews --></div>
+                    <div class="tab-pane fade" id="v-pills-password" role="tabpanel" aria-labelledby="v-pills-password-tab" tabindex="0"><!-- Change Password --></div>
+
+                    <!-- ===== PESTAÑA SUPPORT TICKET ===== -->
+                    <div class="tab-pane fade" id="v-pills-ticket" role="tabpanel"
+                        aria-labelledby="v-pills-ticket-tab" tabindex="0">
+                        <div class="cart-section">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                                <h5 class="heading">Support Tickets</h5>
+                                <button type="button" class="shop-btn" id="btn-open-ticket-modal">New Ticket</button>
+                            </div>
+
+                            <!-- Filtros: búsqueda por asunto/folio y estado -->
+                            <section class="filtros-productos" id="filtros-support-tickets">
+                                <div class="filtro-campo filtro-busqueda">
+                                    <label for="buscar-ticket">
+                                        <span aria-hidden="true">⌕</span>
+                                        Buscar ticket por asunto o folio
+                                    </label>
+                                    <input type="search" id="buscar-ticket" class="control-filtro"
+                                        placeholder="Ej. #TCK-102 o problema con pedido..." autocomplete="off">
+                                </div>
+
+                                <div class="filtro-campo filtro-categoria">
+                                    <label for="estado-ticket">
+                                        <span aria-hidden="true">◇</span>
+                                        Estado
+                                    </label>
+                                    <select id="estado-ticket" class="control-filtro">
+                                        <option value="">Todos los estados</option>
+                                        <option value="Abierto">Abierto</option>
+                                        <option value="En proceso">En proceso</option>
+                                        <option value="Cerrado">Cerrado</option>
+                                    </select>
+                                </div>
+
+                                <p id="mensaje-busqueda-tickets" class="mensaje-filtro" role="status" aria-live="polite">
+                                    Mostrando todos los tickets de soporte.
+                                </p>
+                            </section>
+
+                            <style>
+                                #v-pills-ticket .st-scope { container-name: st; container-type: inline-size; min-width: 0; }
+
+                                #v-pills-ticket .st-card {
+                                    background: #fff; border: 1px solid #e8ebf3; border-radius: 18px;
+                                    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 10px 28px rgba(16, 24, 40, .05);
+                                    overflow: hidden;
+                                }
+                                #v-pills-ticket .st-card-head {
+                                    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+                                    padding: 16px 20px; border-bottom: 1px solid #e8ebf3;
+                                }
+                                #v-pills-ticket .st-card-title { font-size: 16px; font-weight: 700; color: #1f2937; }
+                                #v-pills-ticket .st-count {
+                                    padding: 3px 12px; border-radius: 999px; background: #f1f5f9; color: #475569;
+                                    font-size: 12px; font-weight: 600; white-space: nowrap;
+                                }
+
+                                #v-pills-ticket .st-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; }
+                                #v-pills-ticket .st-table,
+                                #v-pills-ticket .st-table tbody { display: block; width: 100%; }
+                                #v-pills-ticket .st-table { --st-cols: 120px minmax(0, 1fr) 130px 130px 180px; }
+
+                                #v-pills-ticket .st-table tr.st-top-row,
+                                #v-pills-ticket .st-table tr.st-row {
+                                    display: grid; grid-template-columns: var(--st-cols); align-items: stretch;
+                                }
+                                #v-pills-ticket .st-table tr.st-top-row { background: #f7f8fc; }
+                                #v-pills-ticket .st-table tr.st-top-row td {
+                                    padding: 12px 14px; border-bottom: 1px solid #e8ebf3; min-width: 0;
+                                }
+                                #v-pills-ticket .st-table .st-heading {
+                                    margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .4px;
+                                    color: #64748b; white-space: nowrap;
+                                }
+
+                                #v-pills-ticket .st-table tr.st-row {
+                                    background: #fff; border-bottom: 1px solid #eef0f6; transition: background .15s;
+                                }
+                                #v-pills-ticket .st-table tr.st-row:hover { background: #fafbff; }
+                                #v-pills-ticket .st-table tr.st-row td {
+                                    min-width: 0; padding: 16px 14px; vertical-align: middle; text-align: left;
+                                    overflow-wrap: anywhere; word-break: break-word;
+                                }
+
+                                #v-pills-ticket .st-folio { font-weight: 700; color: #1f2937; font-size: 13px; }
+                                #v-pills-ticket .st-subject-title { margin: 0 0 3px; font-size: 15px; font-weight: 600; color: #1f2937; }
+                                #v-pills-ticket .st-subject-meta { font-size: 12px; color: #64748b; }
+                                #v-pills-ticket .st-date { font-size: 13px; color: #475569; white-space: nowrap; }
+
+                                #v-pills-ticket .st-badge {
+                                    display: inline-block; padding: 4px 11px; border-radius: 999px;
+                                    font-size: 12px; font-weight: 600; white-space: nowrap;
+                                }
+                                #v-pills-ticket .st-badge.abierto { background: #ecfdf5; color: #059669; }
+                                #v-pills-ticket .st-badge.proceso { background: #fdf6e7; color: #8a5d0c; }
+                                #v-pills-ticket .st-badge.cerrado { background: #f1f5f9; color: #475569; }
+
+                                #v-pills-ticket .st-actions { display: flex; align-items: center; gap: 8px; }
+                                #v-pills-ticket .st-btn {
+                                    padding: 6px 12px; border-radius: 10px; border: 1px solid #e5e7eb;
+                                    background: #fff; color: #1f2937; font-size: 12px; font-weight: 600;
+                                    cursor: pointer; transition: background .15s, border-color .15s; white-space: nowrap;
+                                }
+                                #v-pills-ticket .st-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+                                #v-pills-ticket .st-btn.close-btn:hover { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+                                #v-pills-ticket .st-empty { display: block; text-align: center; padding: 40px 14px; color: #8d7b52; }
+                                #v-pills-ticket .st-empty strong { display: block; font-size: 15px; color: #564d24; margin-bottom: 4px; }
+
+                                .ticket-detail-modal .modal-main {
+                                    max-width: 560px; width: 92%; background: #fff; border-radius: 24px;
+                                    padding: 32px; box-shadow: 0 20px 40px rgba(45, 55, 72, 0.12); border: 1px solid #edf2f7;
+                                }
+                                .ticket-message-box {
+                                    background: #f8fafc; border: 1px solid #e8ebf3; border-radius: 14px;
+                                    padding: 16px; margin-bottom: 18px; color: #334155; font-size: 14px; line-height: 1.6;
+                                }
+
+                                @container st (min-width: 820px) {
+                                    #v-pills-ticket .st-table tr.st-top-row td,
+                                    #v-pills-ticket .st-table tr.st-row td { display: flex; align-items: center; }
+                                }
+
+                                @container st (max-width: 819px) {
+                                    #v-pills-ticket .st-card { background: transparent; border: 0; box-shadow: none; }
+                                    #v-pills-ticket .st-card-head { padding: 0 2px 12px; border-bottom: 0; }
+                                    #v-pills-ticket .st-table tr.st-top-row { display: none; }
+                                    #v-pills-ticket .st-table tr.st-row {
+                                        display: flex; flex-wrap: wrap; align-items: center;
+                                        background: #fff; border: 1px solid #e8ebf3; border-radius: 16px;
+                                        padding: 10px 0 0; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+                                    }
+                                    #v-pills-ticket .st-table tr.st-row td { padding: 6px 16px; }
+                                    #v-pills-ticket .st-table tr.st-row td.st-col-subject { flex: 1 0 100%; }
+                                    #v-pills-ticket .st-table tr.st-row td.st-col-actions {
+                                        flex: 1 0 100%; margin-top: 8px; padding: 12px 16px; border-top: 1px solid #eef0f6;
+                                    }
+                                }
+                            </style>
+
+                            <!-- ================= Modal Crear Ticket ================= -->
+                            <div class="modal-wrapper create-ticket-modal">
+                                <div onclick="modalAction('.create-ticket-modal')" class="anywhere-away"></div>
+                                <div class="login-section account-section modal-main">
+                                    <div class="review-form">
+                                        <div class="review-content">
+                                            <h5 class="comment-title">Create Support Ticket</h5>
+                                            <div class="close-btn">
+                                                <img src="assets/images/homepage-one/close-btn.png"
+                                                    onclick="modalAction('.create-ticket-modal')" alt="close-btn">
                                             </div>
-                                            <div class="review-form-name address-form">
-                                                <label for="prodname" class="form-label">Product Name*</label>
-                                                <input type="text" id="prodname" class="form-control" placeholder="Enter product name">
+                                        </div>
+
+                                        <div class="review-form-name address-form">
+                                            <label for="ticket-subject" class="form-label">Subject*</label>
+                                            <input type="text" id="ticket-subject" class="form-control" placeholder="Describe the issue briefly">
+                                        </div>
+
+                                        <div class="account-inner-form">
+                                            <div class="review-form-name">
+                                                <label for="ticket-category" class="form-label">Category*</label>
+                                                <select id="ticket-category" class="form-control">
+                                                    <option value="Orders">Orders</option>
+                                                    <option value="Payments">Payments</option>
+                                                    <option value="Account">Account</option>
+                                                    <option value="Products">Products</option>
+                                                </select>
                                             </div>
-                                            <div class="account-inner-form">
-                                                <div class="review-form-name">
-                                                    <label for="prodprice" class="form-label">Price ($)*</label>
-                                                    <input type="number" id="prodprice" class="form-control" placeholder="0.00">
-                                                </div>
-                                                <div class="review-form-name">
-                                                    <label for="prodstock" class="form-label">Stock*</label>
-                                                    <input type="number" id="prodstock" class="form-control" placeholder="0">
-                                                </div>
+                                            <div class="review-form-name">
+                                                <label for="ticket-priority" class="form-label">Priority*</label>
+                                                <select id="ticket-priority" class="form-control">
+                                                    <option value="Low">Low</option>
+                                                    <option value="Medium" selected>Medium</option>
+                                                    <option value="High">High</option>
+                                                </select>
                                             </div>
-                                            <div class="review-form-name address-form">
-                                                <label for="proddesc" class="form-label">Description*</label>
-                                                <textarea id="proddesc" cols="10" rows="3" class="form-control" placeholder="Write product description"></textarea>
-                                            </div>
-                                            <div class="login-btn text-center">
-                                                <a href="#" onclick="modalAction('.product-modal')" class="shop-btn">Save Product</a>
-                                            </div>
+                                        </div>
+
+                                        <div class="review-form-name address-form">
+                                            <label for="ticket-message" class="form-label">Message*</label>
+                                            <textarea id="ticket-message" cols="10" rows="4" class="form-control"
+                                                placeholder="Write all details so we can help you..."></textarea>
+                                        </div>
+
+                                        <div class="login-btn text-center">
+                                            <a href="#" id="btn-submit-ticket" class="shop-btn">Send Ticket</a>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
 
-                                <!-- NUEVO MODAL: Visualizar Producto Detallado (View Modal) -->
-                                <div class="modal-wrapper view-product-modal">
-                                    <div onclick="modalAction('.view-product-modal')" class="anywhere-away"></div>
-                                    <div class="login-section account-section modal-main">
-                                        <div class="review-form">
-                                            <div class="review-content">
-                                                <h5 class="comment-title">Product Information</h5>
-                                                <div class="close-btn">
-                                                    <img src="assets/images/homepage-one/close-btn.png"
-                                                        onclick="modalAction('.view-product-modal')" alt="close-btn">
-                                                </div>
+                            <!-- ================= Modal Detalle Ticket ================= -->
+                            <div class="modal-wrapper ticket-detail-modal">
+                                <div onclick="modalAction('.ticket-detail-modal')" class="anywhere-away"></div>
+                                <div class="login-section account-section modal-main">
+                                    <div class="review-form">
+                                        <div class="review-content">
+                                            <h5 class="comment-title" id="detail-ticket-title">Ticket Details</h5>
+                                            <div class="close-btn">
+                                                <img src="assets/images/homepage-one/close-btn.png"
+                                                    onclick="modalAction('.ticket-detail-modal')" alt="close-btn">
                                             </div>
+                                        </div>
 
-                                            <!-- Cabecera con Imagen y Nombre Principal -->
-                                            <div class="view-product-header">
-                                                <img src="assets/images/homepage-one/product-img/product-img-1.webp" alt="Product" class="view-product-thumb" id="view-prod-img">
-                                                <div class="view-product-title-area">
-                                                    <h4 id="view-prod-name">Classic Design Skirt</h4>
-                                                    <span class="view-product-badge" id="view-prod-status">Active</span>
-                                                </div>
+                                        <div class="view-details-grid">
+                                            <div class="view-detail-card">
+                                                <span class="label">Folio</span>
+                                                <span class="value" id="detail-ticket-folio"></span>
                                             </div>
+                                            <div class="view-detail-card">
+                                                <span class="label">Category</span>
+                                                <span class="value" id="detail-ticket-category"></span>
+                                            </div>
+                                            <div class="view-detail-card">
+                                                <span class="label">Status</span>
+                                                <span class="value" id="detail-ticket-status"></span>
+                                            </div>
+                                        </div>
 
-                                            <!-- Tarjetas de Datos: Precio, Stock y Categoría -->
-                                            <div class="view-details-grid">
-                                                <div class="view-detail-card">
-                                                    <span class="label">Price</span>
-                                                    <span class="value" id="view-prod-price">$20.00</span>
-                                                </div>
-                                                <div class="view-detail-card">
-                                                    <span class="label">Stock</span>
-                                                    <span class="value" id="view-prod-stock">15</span>
-                                                </div>
-                                                <div class="view-detail-card">
-                                                    <span class="label">Category</span>
-                                                    <span class="value" id="view-prod-cat">Apparel</span>
-                                                </div>
-                                            </div>
+                                        <div class="ticket-message-box">
+                                            <span class="label" style="display:block;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;margin-bottom:6px;">Message</span>
+                                            <p id="detail-ticket-message" style="margin:0;"></p>
+                                        </div>
 
-                                            <!-- Cuadro de Descripción -->
-                                            <div class="view-detail-box">
-                                                <span class="label">Description</span>
-                                                <p id="view-prod-desc">Classic design skirt made with premium quality fabric, perfect for a coquette and modern daily look.</p>
-                                            </div>
-
-                                            <!-- Botón de Cierre Estilizado -->
-                                            <div class="login-btn text-center">
-                                                <a href="#" onclick="modalAction('.view-product-modal')" class="shop-btn" style="background: #f1f5f9; color: #475569; border-radius: 12px; font-weight: 600;">Close</a>
-                                            </div>
+                                        <div class="login-btn text-center">
+                                            <a href="#" onclick="modalAction('.ticket-detail-modal')" class="shop-btn"
+                                                style="background: #f1f5f9; color: #475569; border-radius: 12px; font-weight: 600;">Close</a>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
 
-                                <!-- Tabla de Productos (CRUD List) -->
-                                <table>
-                                    <tbody>
-                                        <tr class="table-row table-top-row">
-                                            <td class="table-wrapper wrapper-product">
-                                                <h5 class="table-heading">PRODUCT</h5>
-                                            </td>
-                                            <td class="table-wrapper">
-                                                <div class="table-wrapper-center">
-                                                    <h5 class="table-heading">PRICE</h5>
-                                                </div>
-                                            </td>
-                                            <td class="table-wrapper">
-                                                <div class="table-wrapper-center">
-                                                    <h5 class="table-heading">STOCK</h5>
-                                                </div>
-                                            </td>
-                                            <td class="table-wrapper wrapper-total">
-                                                <div class="table-wrapper-center">
-                                                    <h5 class="table-heading">STATUS</h5>
-                                                </div>
-                                            </td>
-                                            <td class="table-wrapper">
-                                                <div class="table-wrapper-center">
-                                                    <h5 class="table-heading">ACTIONS</h5>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr class="table-row ticket-row">
-                                            <td class="table-wrapper wrapper-product">
-                                                <div class="wrapper">
-                                                    <div class="wrapper-img">
-                                                        <img src="assets/images/homepage-one/product-img/product-img-1.webp" alt="img">
-                                                    </div>
-                                                    <div class="wrapper-content">
-                                                        <h5 class="heading">Classic Design Skirt</h5>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="table-wrapper">
-                                                <div class="table-wrapper-center">
-                                                    <h5 class="heading">$20.00</h5>
-                                                </div>
-                                            </td>
-                                            <td class="table-wrapper">
-                                                <div class="table-wrapper-center">
-                                                    <h5 class="heading">15</h5>
-                                                </div>
-                                            </td>
-                                            <td class="table-wrapper wrapper-total">
-                                                <div class="table-wrapper-center">
-                                                    <h5 class="heading" style="color: #27AE60;">Active</h5>
-                                                </div>
-                                            </td>
-                                            <td class="table-wrapper">
-                                                <div class="table-wrapper-center" style="display: flex; gap: 10px; justify-content: center;">
-                                                    <!-- Botón Ver (Visualizar) -->
-                                                    <a href="#" onclick="modalAction('.view-product-modal')" title="View">
-                                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                                                    </a>
-                                                    <!-- Botón Editar -->
-                                                    <a href="#" onclick="modalAction('.product-modal')" title="Edit">
-                                                        <svg width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 2L16 7M2 16H7L16.5 6.5C17.3284 5.67157 17.3284 4.32843 16.5 3.5V3.5C15.6716 2.67157 14.3284 2.67157 13.5 3.5L4 13V16H2V14Z" stroke="#2D3748" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                                    </a>
-                                                    <!-- Botón Eliminar -->
-                                                    <a href="#" title="Delete">
-                                                        <svg width="14" height="14" viewBox="0 0 16 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.7879 5.95508C14.7102 6.91333 14.6353 7.84896 14.5582 8.7853C14.3801 10.9315 14.2028 13.0776 14.0219 15.2238C13.9604 15.9503 13.9208 16.6802 13.8176 17.4018C13.7074 18.1756 13.0827 18.719 12.3039 18.7225C9.39528 18.7352 6.48733 18.7367 3.57867 18.7218C2.71582 18.7176 2.09748 18.0823 2.01904 17.158C1.79291 14.4959 1.58161 11.8332 1.36254 9.17114C1.28269 8.19735 1.19859 7.22426 1.11733 6.25117C1.10955 6.15931 1.10673 6.06744 1.10107 5.95578C5.66688 5.95508 10.2171 5.95508 14.7879 5.95508Z" fill="#EB5757"/></svg>
-                                                    </a>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                            <!-- ================= Tabla de Tickets ================= -->
+                            <div class="st-scope">
+                                <div class="st-card">
+                                    <div class="st-card-head">
+                                        <span class="st-card-title">Ticket History</span>
+                                        <span class="st-count" id="st-count">0 tickets</span>
+                                    </div>
+                                    <table class="st-table">
+                                        <tbody id="tickets-table-body">
+                                            <tr class="st-top-row">
+                                                <td><h5 class="st-heading">FOLIO</h5></td>
+                                                <td><h5 class="st-heading">ASUNTO</h5></td>
+                                                <td><h5 class="st-heading">ESTADO</h5></td>
+                                                <td><h5 class="st-heading">FECHA</h5></td>
+                                                <td><h5 class="st-heading">ACCIONES</h5></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
-
-                        <!-- Demás pestañas existentes continúan aquí -->
-                        <div class="tab-pane fade" id="v-pills-order" role="tabpanel">...</div>
-                        <div class="tab-pane fade" id="v-pills-wishlist" role="tabpanel">...</div>
-                        <div class="tab-pane fade" id="v-pills-address" role="tabpanel">...</div>
-                        <div class="tab-pane fade" id="v-pills-review" role="tabpanel">...</div>
-                        <div class="tab-pane fade" id="v-pills-password" role="tabpanel">...</div>
-                        <div class="tab-pane fade" id="v-pills-ticket" role="tabpanel">...</div>
-
                     </div>
+
+                    <script>
+                    (function () {
+                        'use strict';
+
+                        var STORAGE_KEY = 'user_support_tickets_v1';
+                        var defaultTickets = [
+                            {
+                                id: 1,
+                                folio: '#TCK-101',
+                                subject: 'Consulta sobre estado de envío',
+                                category: 'Orders',
+                                priority: 'Medium',
+                                status: 'En proceso',
+                                date: '2026-12-10',
+                                message: 'Hola, quisiera confirmar si mi pedido ya salió a reparto.'
+                            },
+                            {
+                                id: 2,
+                                folio: '#TCK-102',
+                                subject: 'Duda con comprobante de pago',
+                                category: 'Payments',
+                                priority: 'Low',
+                                status: 'Cerrado',
+                                date: '2026-12-05',
+                                message: 'Ya quedó resuelto el folio del pago realizado.'
+                            }
+                        ];
+
+                        var tickets = loadTickets();
+                        var tbody = document.getElementById('tickets-table-body');
+                        var inputBuscar = document.getElementById('buscar-ticket');
+                        var selectEstado = document.getElementById('estado-ticket');
+                        var mensaje = document.getElementById('mensaje-busqueda-tickets');
+                        var countEl = document.getElementById('st-count');
+
+                        function loadTickets() {
+                            try {
+                                var raw = localStorage.getItem(STORAGE_KEY);
+                                if (!raw) {
+                                    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultTickets));
+                                    return defaultTickets.slice();
+                                }
+                                var parsed = JSON.parse(raw);
+                                return Array.isArray(parsed) ? parsed : defaultTickets.slice();
+                            } catch (e) {
+                                return defaultTickets.slice();
+                            }
+                        }
+
+                        function saveTickets() {
+                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets)); } catch (e) {}
+                        }
+
+                        function escapeHtml(str) {
+                            return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+                                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                            });
+                        }
+
+                        function badgeClass(status) {
+                            if (status === 'Abierto') return 'abierto';
+                            if (status === 'Cerrado') return 'cerrado';
+                            return 'proceso';
+                        }
+
+                        function render() {
+                            var q = inputBuscar.value.trim().toLowerCase();
+                            var st = selectEstado.value;
+
+                            var filtered = tickets.filter(function (t) {
+                                var matchText = !q ||
+                                    t.subject.toLowerCase().indexOf(q) !== -1 ||
+                                    t.folio.toLowerCase().indexOf(q) !== -1;
+                                var matchStatus = !st || t.status === st;
+                                return matchText && matchStatus;
+                            });
+
+                            var header = tbody.querySelector('.st-top-row');
+                            tbody.innerHTML = '';
+                            tbody.appendChild(header);
+
+                            if (!filtered.length) {
+                                var empty = document.createElement('tr');
+                                empty.className = 'st-empty';
+                                empty.innerHTML = '<td colspan="5"><strong>No hay tickets que coincidan.</strong><span>Crea uno nuevo o limpia los filtros.</span></td>';
+                                tbody.appendChild(empty);
+                            } else {
+                                filtered.forEach(function (t) {
+                                    var tr = document.createElement('tr');
+                                    tr.className = 'st-row';
+                                    tr.innerHTML =
+                                        '<td><span class="st-folio">' + escapeHtml(t.folio) + '</span></td>' +
+                                        '<td class="st-col-subject">' +
+                                            '<div>' +
+                                                '<h6 class="st-subject-title">' + escapeHtml(t.subject) + '</h6>' +
+                                                '<span class="st-subject-meta">' + escapeHtml(t.category) + ' · Prioridad ' + escapeHtml(t.priority) + '</span>' +
+                                            '</div>' +
+                                        '</td>' +
+                                        '<td><span class="st-badge ' + badgeClass(t.status) + '">' + escapeHtml(t.status) + '</span></td>' +
+                                        '<td><span class="st-date">' + escapeHtml(t.date) + '</span></td>' +
+                                        '<td class="st-col-actions">' +
+                                            '<div class="st-actions">' +
+                                                '<button type="button" class="st-btn" data-ticket-action="view" data-id="' + t.id + '">Ver</button>' +
+                                                (t.status !== 'Cerrado'
+                                                    ? '<button type="button" class="st-btn close-btn" data-ticket-action="close" data-id="' + t.id + '">Cerrar</button>'
+                                                    : '') +
+                                            '</div>' +
+                                        '</td>';
+                                    tbody.appendChild(tr);
+                                });
+                            }
+
+                            countEl.textContent = filtered.length + (filtered.length === 1 ? ' ticket' : ' tickets');
+                            mensaje.textContent = filtered.length + (filtered.length === 1 ? ' ticket mostrado.' : ' tickets mostrados.');
+                        }
+
+                        document.getElementById('btn-open-ticket-modal').addEventListener('click', function () {
+                            document.getElementById('ticket-subject').value = '';
+                            document.getElementById('ticket-message').value = '';
+                            modalAction('.create-ticket-modal');
+                        });
+
+                        document.getElementById('btn-submit-ticket').addEventListener('click', function (e) {
+                            e.preventDefault();
+                            var subject = document.getElementById('ticket-subject').value.trim();
+                            var category = document.getElementById('ticket-category').value;
+                            var priority = document.getElementById('ticket-priority').value;
+                            var message = document.getElementById('ticket-message').value.trim();
+
+                            if (!subject || !message) {
+                                alert('Completa el asunto y el mensaje del ticket.');
+                                return;
+                            }
+
+                            var nextNum = 101 + tickets.length;
+                            tickets.unshift({
+                                id: Date.now(),
+                                folio: '#TCK-' + nextNum,
+                                subject: subject,
+                                category: category,
+                                priority: priority,
+                                status: 'Abierto',
+                                date: new Date().toISOString().slice(0, 10),
+                                message: message
+                            });
+
+                            saveTickets();
+                            modalAction('.create-ticket-modal');
+                            render();
+                        });
+
+                        tbody.addEventListener('click', function (e) {
+                            var btn = e.target.closest('[data-ticket-action]');
+                            if (!btn) return;
+                            var id = Number(btn.getAttribute('data-id'));
+                            var action = btn.getAttribute('data-ticket-action');
+                            var ticket = tickets.find(function (item) { return item.id === id; });
+                            if (!ticket) return;
+
+                            if (action === 'view') {
+                                document.getElementById('detail-ticket-title').textContent = ticket.subject;
+                                document.getElementById('detail-ticket-folio').textContent = ticket.folio;
+                                document.getElementById('detail-ticket-category').textContent = ticket.category;
+                                document.getElementById('detail-ticket-status').textContent = ticket.status;
+                                document.getElementById('detail-ticket-message').textContent = ticket.message;
+                                modalAction('.ticket-detail-modal');
+                            } else if (action === 'close') {
+                                ticket.status = 'Cerrado';
+                                saveTickets();
+                                render();
+                            }
+                        });
+
+                        inputBuscar.addEventListener('input', render);
+                        selectEstado.addEventListener('change', render);
+                        render();
+                    })();
+                    </script>
+                    <!-- ===== FIN PESTAÑA SUPPORT TICKET ===== -->
+
                 </div>
             </div>
         </div>
     </section>
     <!--------------- user-profile-section-end --------------->
-
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const tabTitles = {
-            'v-pills-home-tab': 'Panel de Control',
-            'v-pills-profile-tab': 'Información Personal',
-            'v-pills-empresas-tab': 'Gestión de Empresas',
-            'v-pills-products-tab': 'Gestión de Productos',
-            'v-pills-payment-tab': 'Métodos de Pago',
-            'v-pills-order-tab': 'Mis Pedidos',
-            'v-pills-wishlist-tab': 'Lista de Deseos',
-            'v-pills-address-tab': 'Direcciones',
-            'v-pills-review-tab': 'Reseñas',
-            'v-pills-password-tab': 'Cambiar Contraseña',
-            'v-pills-ticket-tab': 'Tickets de Soporte'
-        };
-
-        const activeTitleEl = document.getElementById('dashboardActiveTitle');
-
-        document.querySelectorAll('#v-pills-tab .nav-link').forEach(btn => {
-            btn.addEventListener('shown.bs.tab', function(e) {
-                const targetId = e.target.id;
-                if (tabTitles[targetId] && activeTitleEl) {
-                    activeTitleEl.textContent = tabTitles[targetId];
-                }
-            });
-        });
-    });
-    </script>
