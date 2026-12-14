@@ -63,7 +63,7 @@
                         </li>
 
                         <li class="category-list-item">
-                            <a href="<?= url('innovabot') ?>">
+                            <a href="<?= url('innovabot_dashboard') ?>">
                                 <div class="dropdown-item">
                                     <div class="dropdown-list-item">
                                         <span class="dropdown-text">Innovabot</span>
